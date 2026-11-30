@@ -115,15 +115,27 @@ export async function getSupabaseBlogPosts(): Promise<SupabaseBlogPost[]> {
 export async function getSupabaseBlogPostBySlug(slug: string): Promise<SupabaseBlogPost | null> {
   if (!supabaseServer) return null;
 
-  const { data, error } = await supabaseServer
+  const trimmed = slug.trim();
+
+  const { data: exact, error: exactError } = await supabaseServer
     .from('blog_posts')
     .select(SELECT_COLUMNS)
-    .eq('slug', slug)
+    .eq('slug', trimmed)
     .maybeSingle();
 
-  if (error || !data) {
+  if (!exactError && exact) {
+    return mapRowToPost(exact);
+  }
+
+  const { data: insensitive, error: insensitiveError } = await supabaseServer
+    .from('blog_posts')
+    .select(SELECT_COLUMNS)
+    .ilike('slug', trimmed)
+    .maybeSingle();
+
+  if (insensitiveError || !insensitive) {
     return null;
   }
 
-  return mapRowToPost(data);
+  return mapRowToPost(insensitive);
 }
