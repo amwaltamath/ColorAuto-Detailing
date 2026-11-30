@@ -3,10 +3,10 @@ import PublicLayout from '../../layouts/PublicLayout.astro';
 import Breadcrumbs from '../../components/common/Breadcrumbs.astro';
 import ServicePageHero from '../../components/common/ServicePageHero.astro';
 import '../../styles/service-page-glass.css';
-import { getEntry } from 'astro:content';
 import { PUBLIC_CONTACT_EMAIL } from '../../utils/siteContact';
+import { getWorkPostCardBySlug } from '../../utils/workPostLookup';
 
-const riskyFitnessProject = await getEntry('blog', '2026-Risky-Fitness-Commercial-Window-Tint');
+const riskyFitnessProject = await getWorkPostCardBySlug('2026-Risky-Fitness-Commercial-Window-Tint');
 ---
 
 <PublicLayout
@@ -198,16 +198,16 @@ const riskyFitnessProject = await getEntry('blog', '2026-Risky-Fitness-Commercia
           <a href={`/work/${riskyFitnessProject.slug}`} class="grid md:grid-cols-2">
             <div class="overflow-hidden min-h-64">
               <img
-                src={riskyFitnessProject.data.image}
-                alt={riskyFitnessProject.data.imageAlt}
+                src={riskyFitnessProject.image}
+                alt={riskyFitnessProject.imageAlt}
                 class="w-full h-full min-h-64 object-cover group-hover:scale-105 transition duration-300"
                 loading="lazy"
               />
             </div>
             <div class="p-8 flex flex-col justify-center">
               <span class="text-xs font-semibold uppercase tracking-wide text-gray-800 mb-3">Commercial · Office tint</span>
-              <h3 class="text-2xl font-bold mb-3 group-hover:text-blue-600 transition">{riskyFitnessProject.data.title}</h3>
-              <p class="text-gray-600 mb-6">{riskyFitnessProject.data.description}</p>
+              <h3 class="text-2xl font-bold mb-3 group-hover:text-blue-600 transition">{riskyFitnessProject.title}</h3>
+              <p class="text-gray-600 mb-6">{riskyFitnessProject.description}</p>
               <span class="text-blue-600 font-semibold group-hover:underline">View commercial project →</span>
             </div>
           </a>
