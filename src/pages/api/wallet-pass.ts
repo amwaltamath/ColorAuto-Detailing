@@ -56,7 +56,7 @@ const passJson = {
     ],
     secondaryFields: [
       { key: 'phone', label: 'PHONE', value: '970-628-1505' },
-      { key: 'email', label: 'EMAIL', value: 'admin@colorautodetailing.com' },
+      { key: 'email', label: 'EMAIL', value: 'info@colorautodetailing.com' },
     ],
     auxiliaryFields: [
       { key: 'address', label: 'ADDRESS', value: '562 S Westgate Drive, Grand Junction, CO 81505' },

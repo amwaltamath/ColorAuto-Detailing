@@ -6,6 +6,7 @@ import ServicePageHero from '../../components/common/ServicePageHero.astro';
 import '../../styles/service-page-glass.css';
 import { getSupabaseBlogPosts } from '../../utils/blogPosts';
 import { COLORAUTO_AREA_SERVED } from '../../utils/seo';
+import { isAutomotiveTintWork, PUBLIC_CONTACT_EMAIL } from '../../utils/siteContact';
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -75,7 +76,7 @@ const dbPosts = await getSupabaseBlogPosts();
 
 const tintPosts = [
   ...dbPosts
-    .filter((post) => post.category === 'window-tint')
+    .filter((post) => isAutomotiveTintWork(post.slug, post.category))
     .map((post) => ({
       slug: post.slug,
       data: {
@@ -88,7 +89,11 @@ const tintPosts = [
       },
     })),
   ...localPosts
-    .filter((post) => post.data.category === 'window-tint' && !dbPosts.some((dbPost) => dbPost.slug === post.slug))
+    .filter(
+      (post) =>
+        isAutomotiveTintWork(post.slug, post.data.category) &&
+        !dbPosts.some((dbPost) => dbPost.slug === post.slug)
+    )
     .map((post) => ({
       slug: post.slug,
       data: {
@@ -613,8 +618,8 @@ const tintPosts = [
         </div>
         <div class="text-center">
           <h3 class="text-lg font-bold mb-2">📧 Email</h3>
-          <a href="mailto:admin@colorautodetailing.com" class="text-blue-600 font-semibold hover:underline text-sm">
-            admin@colorautodetailing.com
+          <a href={`mailto:${PUBLIC_CONTACT_EMAIL}`} class="text-blue-600 font-semibold hover:underline text-sm">
+            {PUBLIC_CONTACT_EMAIL}
           </a>
         </div>
       </div>

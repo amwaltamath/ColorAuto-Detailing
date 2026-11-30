@@ -1,6 +1,6 @@
 import { supabaseServer } from './supabaseServer';
 
-export type BlogCategory = 'detailing' | 'ppf' | 'ceramic-coating' | 'window-tint' | 'color-ppf';
+export type BlogCategory = 'detailing' | 'ppf' | 'ceramic-coating' | 'window-tint' | 'commercial-window-tint' | 'color-ppf';
 
 export interface BlogGalleryItem {
   src: string;

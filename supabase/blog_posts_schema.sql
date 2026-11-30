@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS blog_posts (
   publish_date DATE NOT NULL DEFAULT CURRENT_DATE,
   image TEXT NOT NULL,
   image_alt TEXT NOT NULL,
-  category TEXT NOT NULL CHECK (category IN ('detailing', 'ppf', 'ceramic-coating', 'window-tint', 'color-ppf')),
+  category TEXT NOT NULL CHECK (category IN ('detailing', 'ppf', 'ceramic-coating', 'window-tint', 'commercial-window-tint', 'color-ppf')),
   featured BOOLEAN NOT NULL DEFAULT FALSE,
   author TEXT NOT NULL DEFAULT 'ColorAuto Team',
   location TEXT NOT NULL DEFAULT 'Grand Junction, CO',

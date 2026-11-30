@@ -4,7 +4,7 @@ description: "Recently completed XPEL Architectural Black Out Film installation 
 publishDate: 2026-02-25
 image: "/images/blog/Commerical Window Tint/flat window tint.jpg"
 imageAlt: "XPEL Architectural Black Out Film installed at Risky Fitness for privacy"
-category: "window-tint"
+category: "commercial-window-tint"
 featured: true
 location: "Grand Junction, CO"
 ---

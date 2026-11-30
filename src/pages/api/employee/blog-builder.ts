@@ -9,6 +9,7 @@ const VALID_CATEGORIES = new Set([
   'ppf',
   'ceramic-coating',
   'window-tint',
+  'commercial-window-tint',
   'color-ppf',
 ]);
 

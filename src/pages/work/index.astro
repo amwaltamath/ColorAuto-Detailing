@@ -41,7 +41,13 @@ const latestPost = sortedPosts[0];
 const olderPosts = sortedPosts.slice(1);
 
 // Group by category
-const categories = ['all', 'ppf', 'ceramic-coating', 'color-ppf', 'detailing', 'window-tint'];
+const categories = ['all', 'ppf', 'ceramic-coating', 'color-ppf', 'detailing', 'window-tint', 'commercial-window-tint'];
+
+function categoryFilterLabel(cat: string) {
+  if (cat === 'all') return 'All Projects';
+  if (cat === 'commercial-window-tint') return 'Commercial Tint';
+  return cat.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+}
 ---
 
 <PublicLayout
@@ -74,7 +80,7 @@ const categories = ['all', 'ppf', 'ceramic-coating', 'color-ppf', 'detailing', '
             class="filter-btn px-4 py-2 rounded-lg font-semibold whitespace-nowrap transition"
             data-category={cat}
           >
-            {cat === 'all' ? 'All Projects' : cat.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')}
+            {categoryFilterLabel(cat)}
           </button>
         ))}
       </div>

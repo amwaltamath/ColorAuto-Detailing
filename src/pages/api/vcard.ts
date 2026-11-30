@@ -9,7 +9,7 @@ export const GET: APIRoute = async () => {
     'ORG:ColorAuto Detailing',
     'TITLE:Professional Auto Detailing',
     'TEL;TYPE=WORK,VOICE:+19706281505',
-    'EMAIL;TYPE=WORK:admin@colorautodetailing.com',
+    'EMAIL;TYPE=WORK:info@colorautodetailing.com',
     'ADR;TYPE=WORK:;;562 S Westgate Drive;Grand Junction;CO;81505;USA',
     'URL:https://colorautodetailing.com',
     'NOTE:Auto Detailing • Paint Correction • Paint Protection Film • Ceramic Coating • Window Tinting • Color PPF',
