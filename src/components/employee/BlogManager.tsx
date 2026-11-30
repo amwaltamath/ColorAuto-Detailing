@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { blogCategoryPreset } from '../../utils/blogCategoryPresets';
 
-type BlogCategory = 'detailing' | 'ppf' | 'ceramic-coating' | 'window-tint' | 'color-ppf';
+type BlogCategory = 'detailing' | 'ppf' | 'ceramic-coating' | 'window-tint' | 'commercial-window-tint' | 'color-ppf';
 
 interface BlogGalleryItem {
   src: string;
@@ -60,6 +60,7 @@ const CATEGORY_OPTIONS: Array<{ value: BlogCategory; label: string }> = [
   { value: 'ppf', label: 'Paint Protection Film' },
   { value: 'ceramic-coating', label: 'Ceramic Coating' },
   { value: 'window-tint', label: 'Window Tint' },
+  { value: 'commercial-window-tint', label: 'Commercial Window Tint' },
   { value: 'color-ppf', label: 'Color PPF' },
 ];
 

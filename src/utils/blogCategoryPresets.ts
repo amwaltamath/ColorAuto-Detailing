@@ -1,4 +1,4 @@
-export type BlogCategory = 'detailing' | 'ppf' | 'ceramic-coating' | 'window-tint' | 'color-ppf';
+export type BlogCategory = 'detailing' | 'ppf' | 'ceramic-coating' | 'window-tint' | 'commercial-window-tint' | 'color-ppf';
 
 export interface BlogInstallStep {
   title: string;
@@ -69,6 +69,19 @@ export const BLOG_CATEGORY_PRESETS: Record<BlogCategory, BlogCategoryPreset> = {
       { title: 'Paint correction', detail: 'Polished to the agreed level so defects were not locked under the coating.' },
       { title: 'Coating application', detail: 'Wiped panels and applied the ceramic coating to the prepared surfaces.' },
       { title: 'Cure and care', detail: 'Set cure time and explained the wash routine that keeps the coating performing.' },
+    ],
+  },
+  'commercial-window-tint': {
+    materialHighlight: 'XPEL architectural window film',
+    ctaLabel: 'office and commercial window tint',
+    ctaHref: '/services/office-window-tint',
+    duration: 'Varies by facility',
+    productLabel: 'Film',
+    steps: [
+      { title: 'Site consult', detail: 'Walked the space for privacy, glare, and film goals.' },
+      { title: 'Glass prep', detail: 'Cleaned flat glass for a dust-free install.' },
+      { title: 'Film install', detail: 'Applied architectural film with heat and finish checks.' },
+      { title: 'Walkthrough', detail: 'Reviewed coverage and care with the business owner.' },
     ],
   },
   'window-tint': {

@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { ChatWidget } from '../components/features/ChatWidget';
 import { GA_MEASUREMENT_ID, GOOGLE_ADS_ID } from '../utils/googleLead';
 import { SITE_ORIGIN, COLORAUTO_AREA_SERVED, canonicalUrlForPath, normalizeCanonicalUrl } from '../utils/seo';
+import { PUBLIC_CONTACT_EMAIL } from '../utils/siteContact';
 
 interface Props {
   title: string;
@@ -144,7 +145,7 @@ const ogImage = image ? new URL(image, SITE_ORIGIN).href : `${SITE_ORIGIN}/image
       description: "Professional auto detailing, paint protection film (PPF), ceramic coating, and window tinting in Grand Junction, CO.",
       url: SITE_ORIGIN,
       telephone: "970-628-1505",
-      email: "admin@colorautodetailing.com",
+      email: PUBLIC_CONTACT_EMAIL,
       image: `${SITE_ORIGIN}/images/ColorAuto.png`,
       priceRange: "$$",
       address: {
