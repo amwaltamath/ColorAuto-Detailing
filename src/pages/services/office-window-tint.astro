@@ -4,9 +4,9 @@ import Breadcrumbs from '../../components/common/Breadcrumbs.astro';
 import ServicePageHero from '../../components/common/ServicePageHero.astro';
 import '../../styles/service-page-glass.css';
 import { PUBLIC_CONTACT_EMAIL } from '../../utils/siteContact';
-import { getWorkPostCardBySlug } from '../../utils/workPostLookup';
+import { getRiskyFitnessCommercialWorkCard } from '../../utils/workPostLookup';
 
-const riskyFitnessProject = await getWorkPostCardBySlug('2026-Risky-Fitness-Commercial-Window-Tint');
+const riskyFitnessProject = await getRiskyFitnessCommercialWorkCard();
 ---
 
 <PublicLayout
@@ -185,8 +185,7 @@ const riskyFitnessProject = await getWorkPostCardBySlug('2026-Risky-Fitness-Comm
     </div>
   </div>
 
-  {riskyFitnessProject && (
-    <section class="ca-service-page py-16" id="commercial-work">
+  <section class="ca-service-page py-16" id="commercial-work">
       <div class="max-w-7xl mx-auto px-4">
         <div class="text-center mb-10">
           <h2 class="text-3xl font-bold mb-3">Recent Commercial Work</h2>
@@ -213,8 +212,7 @@ const riskyFitnessProject = await getWorkPostCardBySlug('2026-Risky-Fitness-Comm
           </a>
         </article>
       </div>
-    </section>
-  )}
+  </section>
 
   <!-- Case Studies / Applications -->
   <section class="ca-service-page py-12">
