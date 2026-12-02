@@ -52,14 +52,13 @@ All films are **non-metallic**, so they won't block GPS, cell signals, radio, or
 
 ## How Much Does Window Tint Cost in Grand Junction?
 
-Pricing depends on your vehicle size, number of windows, and film tier. Typical automotive installs at ColorAuto:
+Automotive tint at ColorAuto starts at **$250** for Prime CS, **$350** for Prime XR, and **$500** for Prime XR Plus. Your exact price depends on vehicle size, number of windows, and film tier — we give firm quotes in minutes.
 
-- **Sedans / coupes** — from $250 (CS) to $500+ (XR Plus)
-- **SUVs & trucks** — slightly higher depending on glass count
-- **Windshield visor strips** — ask for a quote
+- **Sunroof tint** — call for a quote
+- **Tint removal** — call for a quote
 - **Home & office tint** — priced by square footage; [contact us for a free estimate](/contact)
 
-We provide upfront quotes — no surprises at pickup.
+See current starting prices and request a quote on our **[Grand Junction window tinting](/services/window-tinting)** service page.
 
 ## What to Expect During Your Appointment
 

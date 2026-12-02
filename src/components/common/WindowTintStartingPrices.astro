@@ -1,0 +1,101 @@
+---
+/**
+ * Starting-at automotive tint pricing (replaces detailed package tables).
+ * Lowest tier prices match former 2-door full-vehicle row: CS $250, XR $350, XR+ $500.
+ */
+interface Props {
+  /** service: scroll to on-page booking form; ads: open QuoteModal via data-quote-popup */
+  ctaMode?: 'service' | 'ads';
+  theme?: 'dark' | 'light';
+  id?: string;
+  class?: string;
+}
+
+const { ctaMode = 'service', theme = 'dark', id = 'tint-prices', class: className = '' } = Astro.props;
+const isLight = theme === 'light';
+const tiers = [
+  { name: 'Prime CS', hint: 'Carbon', price: 250 },
+  { name: 'Prime XR', hint: 'Ceramic', price: 350, popular: true },
+  { name: 'Prime XR+', hint: 'Ceramic', price: 500 },
+] as const;
+---
+
+<section
+  class:list={[
+    isLight ? 'bg-gray-50 py-16 border-y border-gray-200' : 'ca-service-page py-16',
+    className,
+  ]}
+  id={id}
+>
+  <div class="max-w-4xl mx-auto px-4">
+    <div class="text-center mb-10">
+      <h2 class:list={['text-4xl font-bold mb-3', isLight ? 'text-gray-900' : 'text-white']}>
+        Window Tint Starting at $250
+      </h2>
+      <p class:list={['text-lg max-w-2xl mx-auto', isLight ? 'text-gray-600' : 'text-gray-300']}>
+        XPEL PRIME automotive film — lifetime warranty on every package. Exact price depends on your vehicle, glass count, and film choice.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+      {tiers.map((tier) => (
+        <div class:list={[
+          'relative rounded-2xl p-6 text-center shadow-lg',
+          isLight
+            ? 'border border-gray-200 bg-white text-gray-900'
+            : 'border border-white/15 bg-white/5 backdrop-blur-sm text-white',
+          tier.popular && 'ring-2 ring-amber-400/80',
+        ]}>
+          {tier.popular && (
+            <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-amber-400 text-black text-xs font-bold px-3 py-1 rounded-full">
+              Most popular
+            </span>
+          )}
+          <h3 class="text-xl font-bold mb-1">{tier.name}</h3>
+          <p class:list={['text-sm mb-4', isLight ? 'text-gray-500' : 'text-gray-300']}>{tier.hint}</p>
+          <p class:list={['text-3xl font-extrabold', isLight ? 'text-blue-600' : 'text-amber-300']}>
+            Starting at ${tier.price}
+          </p>
+        </div>
+      ))}
+    </div>
+
+    <ul class:list={['text-center text-sm space-y-2 mb-8', isLight ? 'text-gray-600' : 'text-gray-300']}>
+      <li>
+        <strong class={isLight ? 'text-gray-900' : 'text-white'}>Sunroof tint</strong> — call for a quote
+      </li>
+      <li>
+        <strong class={isLight ? 'text-gray-900' : 'text-white'}>Tint removal</strong> — call for a quote
+      </li>
+    </ul>
+
+    <p class:list={['text-center text-base mb-8 max-w-xl mx-auto', isLight ? 'text-gray-600' : 'text-gray-300']}>
+      Exact price depends on your vehicle and film; we&apos;ll give you a firm quote in minutes.
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      {ctaMode === 'ads' ? (
+        <button
+          type="button"
+          data-quote-popup
+          class="inline-block bg-blue-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-blue-700 transition shadow-lg border-0 cursor-pointer text-center"
+        >
+          Get Your Free Tint Quote
+        </button>
+      ) : (
+        <a
+          href="#window-tint-booking-form"
+          class="inline-block bg-blue-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-blue-700 transition shadow-lg text-center"
+        >
+          Get Your Free Tint Quote
+        </a>
+      )}
+      <a
+        href="tel:970-628-1505"
+        class="inline-block bg-gray-800 text-white font-bold py-3 px-8 rounded-lg hover:bg-gray-900 transition text-center border border-white/20"
+      >
+        Call 970-628-1505
+      </a>
+    </div>
+  </div>
+</section>
