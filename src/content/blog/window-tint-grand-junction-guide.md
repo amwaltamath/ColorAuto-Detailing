@@ -39,20 +39,20 @@ Colorado regulates how dark your tint can be. At ColorAuto, every automotive ins
 
 We install **XPEL PRIME** films — industry-leading performance with a lifetime manufacturer warranty against fading, bubbling, and peeling.
 
-### PRIME CS — From $250
+### PRIME CS — From $280
 Color-stable dyed carbon film. Great everyday protection with 99% UV blocking and moderate heat rejection. Ideal if you want a clean look on a budget.
 
-### PRIME XR — From $350 *(Most Popular)*
+### PRIME XR — From $390 *(Most Popular)*
 Nano-ceramic film with up to 60% heat rejection, crystal-clear optics, and no signal interference. Perfect for Grand Junction summers when cabin heat is a real problem.
 
-### PRIME XR PLUS — From $500
+### PRIME XR PLUS — From $550
 Flagship ceramic performance — maximum heat rejection and clarity. If you want the coolest, most comfortable cabin possible, this is the top choice.
 
 All films are **non-metallic**, so they won't block GPS, cell signals, radio, or toll transponders.
 
 ## How Much Does Window Tint Cost in Grand Junction?
 
-Automotive tint at ColorAuto starts at **$250** for Prime CS, **$350** for Prime XR, and **$500** for Prime XR Plus. Your exact price depends on vehicle size, number of windows, and film tier — we give firm quotes in minutes.
+Automotive tint at ColorAuto starts at **$280** for Prime CS, **$390** for Prime XR, and **$550** for Prime XR Plus. Your exact price depends on vehicle size, number of windows, and film tier — we give firm quotes in minutes.
 
 - **Sunroof tint** — call for a quote
 - **Tint removal** — call for a quote

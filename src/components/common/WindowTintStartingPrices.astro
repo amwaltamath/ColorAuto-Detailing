@@ -1,7 +1,7 @@
 ---
 /**
  * Starting-at automotive tint pricing (replaces detailed package tables).
- * Lowest tier prices match former 2-door full-vehicle row: CS $250, XR $350, XR+ $500.
+ * Lowest tier starting-at prices: CS $280, XR $390, XR+ $550.
  */
 interface Props {
   /** service: scroll to on-page booking form; ads: open QuoteModal via data-quote-popup */
@@ -9,14 +9,22 @@ interface Props {
   theme?: 'dark' | 'light';
   id?: string;
   class?: string;
+  /** When false, omit quote CTAs (e.g. service page places them after the tint visualizer). */
+  showCta?: boolean;
 }
 
-const { ctaMode = 'service', theme = 'dark', id = 'tint-prices', class: className = '' } = Astro.props;
+const {
+  ctaMode = 'service',
+  theme = 'dark',
+  id = 'tint-prices',
+  class: className = '',
+  showCta = true,
+} = Astro.props;
 const isLight = theme === 'light';
 const tiers = [
-  { name: 'Prime CS', hint: 'Carbon', price: 250 },
-  { name: 'Prime XR', hint: 'Ceramic', price: 350, popular: true },
-  { name: 'Prime XR+', hint: 'Ceramic', price: 500 },
+  { name: 'Prime CS', hint: 'Carbon', price: 280 },
+  { name: 'Prime XR', hint: 'Ceramic', price: 390, popular: true },
+  { name: 'Prime XR+', hint: 'Ceramic', price: 550 },
 ] as const;
 ---
 
@@ -30,7 +38,7 @@ const tiers = [
   <div class="max-w-4xl mx-auto px-4">
     <div class="text-center mb-10">
       <h2 class:list={['text-4xl font-bold mb-3', isLight ? 'text-gray-900' : 'text-white']}>
-        Window Tint Starting at $250
+        Window Tint Starting at $280
       </h2>
       <p class:list={['text-lg max-w-2xl mx-auto', isLight ? 'text-gray-600' : 'text-gray-300']}>
         XPEL PRIME automotive film — lifetime warranty on every package. Exact price depends on your vehicle, glass count, and film choice.
@@ -73,29 +81,31 @@ const tiers = [
       Exact price depends on your vehicle and film; we&apos;ll give you a firm quote in minutes.
     </p>
 
-    <div class="flex flex-col sm:flex-row gap-4 justify-center">
-      {ctaMode === 'ads' ? (
-        <button
-          type="button"
-          data-quote-popup
-          class="inline-block bg-blue-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-blue-700 transition shadow-lg border-0 cursor-pointer text-center"
-        >
-          Get Your Free Tint Quote
-        </button>
-      ) : (
+    {showCta && (
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        {ctaMode === 'ads' ? (
+          <button
+            type="button"
+            data-quote-popup
+            class="inline-block bg-blue-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-blue-700 transition shadow-lg border-0 cursor-pointer text-center"
+          >
+            Get Your Free Tint Quote
+          </button>
+        ) : (
+          <a
+            href="#window-tint-booking-form"
+            class="inline-block bg-blue-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-blue-700 transition shadow-lg text-center"
+          >
+            Get Your Free Tint Quote
+          </a>
+        )}
         <a
-          href="#window-tint-booking-form"
-          class="inline-block bg-blue-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-blue-700 transition shadow-lg text-center"
+          href="tel:970-628-1505"
+          class="inline-block bg-gray-800 text-white font-bold py-3 px-8 rounded-lg hover:bg-gray-900 transition text-center border border-white/20"
         >
-          Get Your Free Tint Quote
+          Call 970-628-1505
         </a>
-      )}
-      <a
-        href="tel:970-628-1505"
-        class="inline-block bg-gray-800 text-white font-bold py-3 px-8 rounded-lg hover:bg-gray-900 transition text-center border border-white/20"
-      >
-        Call 970-628-1505
-      </a>
-    </div>
+      </div>
+    )}
   </div>
 </section>
