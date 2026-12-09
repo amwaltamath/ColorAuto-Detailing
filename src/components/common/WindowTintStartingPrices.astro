@@ -1,7 +1,7 @@
 ---
 /**
  * Starting-at automotive tint pricing (replaces detailed package tables).
- * Lowest tier prices match former 2-door full-vehicle row: CS $250, XR $350, XR+ $500.
+ * Lowest tier starting-at prices: CS $280, XR $390, XR+ $550.
  */
 interface Props {
   /** service: scroll to on-page booking form; ads: open QuoteModal via data-quote-popup */
@@ -14,9 +14,9 @@ interface Props {
 const { ctaMode = 'service', theme = 'dark', id = 'tint-prices', class: className = '' } = Astro.props;
 const isLight = theme === 'light';
 const tiers = [
-  { name: 'Prime CS', hint: 'Carbon', price: 250 },
-  { name: 'Prime XR', hint: 'Ceramic', price: 350, popular: true },
-  { name: 'Prime XR+', hint: 'Ceramic', price: 500 },
+  { name: 'Prime CS', hint: 'Carbon', price: 280 },
+  { name: 'Prime XR', hint: 'Ceramic', price: 390, popular: true },
+  { name: 'Prime XR+', hint: 'Ceramic', price: 550 },
 ] as const;
 ---
 
@@ -30,7 +30,7 @@ const tiers = [
   <div class="max-w-4xl mx-auto px-4">
     <div class="text-center mb-10">
       <h2 class:list={['text-4xl font-bold mb-3', isLight ? 'text-gray-900' : 'text-white']}>
-        Window Tint Starting at $250
+        Window Tint Starting at $280
       </h2>
       <p class:list={['text-lg max-w-2xl mx-auto', isLight ? 'text-gray-600' : 'text-gray-300']}>
         XPEL PRIME automotive film — lifetime warranty on every package. Exact price depends on your vehicle, glass count, and film choice.
