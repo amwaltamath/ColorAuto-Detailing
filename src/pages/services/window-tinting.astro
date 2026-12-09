@@ -358,7 +358,7 @@ const tintPosts = [
 
   <!-- OrbisX tint shade preview -->
   <section class="ca-service-page pb-16" aria-labelledby="tint-shade-preview-heading">
-    <div class="max-w-4xl mx-auto px-4">
+    <div class="max-w-6xl mx-auto px-4">
       <div class="text-center mb-8">
         <h2 id="tint-shade-preview-heading" class="text-4xl font-bold mb-3 text-white">
           See How Each Shade Looks
@@ -367,10 +367,14 @@ const tintPosts = [
           Preview tint shades on a vehicle before you book.
         </p>
       </div>
-      <div class="rounded-2xl overflow-hidden border border-white/15 bg-white/5 backdrop-blur-sm shadow-lg w-full max-w-full mb-8 min-h-[360px]">
-        <div class="orbisx-tint-preview"></div>
+      <div class="orbisx-tint-embed-host w-full mb-8 rounded-2xl bg-white shadow-xl ring-1 ring-gray-200/80">
+        <script
+          is:inline
+          src="https://orbisx.ca/app/embed/tint-preview.js"
+          data-width="100%"
+          data-height="680"
+        ></script>
       </div>
-      <script is:inline src="https://orbisx.ca/app/embed/tint-preview.js" data-width="100%" data-height="360"></script>
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
         <a
           href="#window-tint-booking-form"
@@ -619,6 +623,25 @@ const tintPosts = [
       </div>
     </div>
   </section>
+
+  <style>
+    /* OrbisX loader inserts an iframe immediately before its script tag */
+    .orbisx-tint-embed-host iframe {
+      display: block;
+      width: 100% !important;
+      max-width: 100%;
+      min-height: 620px;
+      border: 0;
+      border-radius: 1rem;
+      background: #fff;
+    }
+
+    @media (max-width: 640px) {
+      .orbisx-tint-embed-host iframe {
+        min-height: 720px;
+      }
+    }
+  </style>
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
