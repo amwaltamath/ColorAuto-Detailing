@@ -247,11 +247,22 @@ const ogImage = image ? new URL(image, SITE_ORIGIN).href : `${SITE_ORIGIN}/image
           });
         }
 
-        // Phone link click → Meta Pixel Contact event
+        // Phone link click → Meta Pixel Contact + GA4 phone_click
         document.querySelectorAll('a[href^="tel:"]').forEach(link => {
           link.addEventListener('click', () => {
-            if (typeof (window as any).fbq === 'function') {
-              (window as any).fbq('track', 'Contact');
+            const linkUrl = link.getAttribute('href') || '';
+            try {
+              if (typeof (window as any).fbq === 'function') {
+                (window as any).fbq('track', 'Contact');
+              }
+              if (typeof window.gtag === 'function') {
+                window.gtag('event', 'phone_click', {
+                  page_location: window.location.href,
+                  link_url: linkUrl,
+                });
+              }
+            } catch {
+              // Tracking must not block the tel: navigation.
             }
           });
         });
