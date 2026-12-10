@@ -18,7 +18,7 @@ export const COLORAUTO_AREA_SERVED = [
   { '@type': 'AdministrativeArea', name: 'Mesa County' },
 ];
 
-/** Path for canonical URLs: no trailing slash except site root. */
+/** Path for canonical URLs: no trailing slash (matches astro `trailingSlash: 'never'`). */
 export function normalizeCanonicalPath(pathname: string): string {
   if (!pathname || pathname === '/') return '/';
   return pathname.replace(/\/+$/, '') || '/';
@@ -26,16 +26,20 @@ export function normalizeCanonicalPath(pathname: string): string {
 
 /** Absolute canonical URL for a pathname on the apex domain. */
 export function canonicalUrlForPath(pathname: string): string {
-  return new URL(normalizeCanonicalPath(pathname), SITE_ORIGIN).href;
+  const path = normalizeCanonicalPath(pathname);
+  if (path === '/') return SITE_ORIGIN;
+  return new URL(path, SITE_ORIGIN).href;
 }
 
-/** Normalize a full canonical URL (apex host, no trailing slash except root). */
+/** Normalize a full canonical URL (apex host, no trailing slash). */
 export function normalizeCanonicalUrl(url: string): string {
   try {
     const parsed = new URL(url);
     const host = parsed.hostname.replace(/^www\./i, '');
+    const origin = `https://${host}`;
     const path = normalizeCanonicalPath(parsed.pathname);
-    return new URL(path, `https://${host}`).href;
+    if (path === '/') return origin;
+    return new URL(path, origin).href;
   } catch {
     return url;
   }
