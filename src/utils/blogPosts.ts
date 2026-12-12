@@ -1,3 +1,4 @@
+import { publicWorkDescription } from './publicExcerpt';
 import { supabaseServer } from './supabaseServer';
 
 export type BlogCategory = 'detailing' | 'ppf' | 'ceramic-coating' | 'window-tint' | 'commercial-window-tint' | 'color-ppf';
@@ -53,7 +54,12 @@ function mapRowToPost(row: any): SupabaseBlogPost {
   return {
     slug: row.slug,
     title: row.title,
-    description: row.description,
+    description: publicWorkDescription({
+      description: typeof row.description === 'string' ? row.description : '',
+      summary: typeof row.project_summary === 'string' ? row.project_summary : '',
+      title: typeof row.title === 'string' ? row.title : '',
+      location: typeof row.location === 'string' ? row.location : '',
+    }),
     publishDate: parseDate(row.publish_date),
     image: row.image,
     imageAlt: row.image_alt,

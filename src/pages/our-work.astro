@@ -2,6 +2,7 @@
 import PublicLayout from '../layouts/PublicLayout.astro';
 import { getCollection } from 'astro:content';
 import { getSupabaseBlogPosts } from '../utils/blogPosts';
+import { publicWorkDescription } from '../utils/publicExcerpt';
 
 // Newest post is the featured story. The next three fill the row under it.
 const localPosts = await getCollection('blog');
@@ -12,7 +13,12 @@ const recentPosts = [
     slug: post.slug,
     data: {
       title: post.title,
-      description: post.description,
+      description: publicWorkDescription({
+        description: post.description,
+        summary: post.projectSummary,
+        title: post.title,
+        location: post.location,
+      }),
       publishDate: post.publishDate,
       image: post.image,
       imageAlt: post.imageAlt,
@@ -26,7 +32,11 @@ const recentPosts = [
       slug: post.slug,
       data: {
         title: post.data.title,
-        description: post.data.description,
+        description: publicWorkDescription({
+          description: post.data.description,
+          title: post.data.title,
+          location: post.data.location,
+        }),
         publishDate: post.data.publishDate,
         image: post.data.image,
         imageAlt: post.data.imageAlt,

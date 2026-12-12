@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content';
 import { getSupabaseBlogPostBySlug, type SupabaseBlogPost } from './blogPosts';
+import { publicWorkDescription } from './publicExcerpt';
 
 export type WorkPostCardData = {
   slug: string;
@@ -13,7 +14,12 @@ function fromSupabase(post: SupabaseBlogPost): WorkPostCardData {
   return {
     slug: post.slug,
     title: post.title,
-    description: post.description,
+    description: publicWorkDescription({
+      description: post.description,
+      summary: post.projectSummary,
+      title: post.title,
+      location: post.location,
+    }),
     image: post.image,
     imageAlt: post.imageAlt,
   };
@@ -31,7 +37,11 @@ export async function getWorkPostCardBySlug(slug: string): Promise<WorkPostCardD
   return {
     slug: localPost.slug,
     title: localPost.data.title,
-    description: localPost.data.description,
+    description: publicWorkDescription({
+      description: localPost.data.description,
+      title: localPost.data.title,
+      location: localPost.data.location,
+    }),
     image: localPost.data.image,
     imageAlt: localPost.data.imageAlt,
   };

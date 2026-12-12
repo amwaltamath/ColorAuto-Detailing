@@ -67,8 +67,13 @@
     },
     {
       "source": "/office-window-film/",
-      "destination": "/ads/home-office-window-tint",
-      "permanent": false
+      "destination": "/services/office-window-tint",
+      "permanent": true
+    },
+    {
+      "source": "/office-window-film",
+      "destination": "/services/office-window-tint",
+      "permanent": true
     },
     {
       "source": "/commercial-tinting-service/",

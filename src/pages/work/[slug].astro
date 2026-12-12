@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import PublicLayout from '../../layouts/PublicLayout.astro';
 import Breadcrumbs from '../../components/common/Breadcrumbs.astro';
 import { getSupabaseBlogPostBySlug, getSupabaseBlogPosts } from '../../utils/blogPosts';
+import { publicWorkDescription } from '../../utils/publicExcerpt';
 import { SITE_ORIGIN } from '../../utils/seo';
 import { renderMarkdown } from '../../utils/renderMarkdown';
 import { blogCategoryPreset } from '../../utils/blogCategoryPresets';
@@ -73,7 +74,12 @@ const postData = dbPost
   ? {
       slug: dbPost.slug,
       title: dbPost.title,
-      description: dbPost.description,
+      description: publicWorkDescription({
+        description: dbPost.description,
+        summary: dbPost.projectSummary,
+        title: dbPost.title,
+        location: dbPost.location,
+      }),
       publishDate: dbPost.publishDate,
       image: dbPost.image,
       imageAlt: dbPost.imageAlt,
@@ -84,7 +90,11 @@ const postData = dbPost
   : {
       slug: localPost!.slug,
       title: localPost!.data.title,
-      description: localPost!.data.description,
+      description: publicWorkDescription({
+        description: localPost!.data.description,
+        title: localPost!.data.title,
+        location: localPost!.data.location,
+      }),
       publishDate: localPost!.data.publishDate,
       image: localPost!.data.image,
       imageAlt: localPost!.data.imageAlt,

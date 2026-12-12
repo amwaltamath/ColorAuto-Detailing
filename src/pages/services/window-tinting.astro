@@ -5,9 +5,22 @@ import Breadcrumbs from '../../components/common/Breadcrumbs.astro';
 import ServicePageHero from '../../components/common/ServicePageHero.astro';
 import '../../styles/service-page-glass.css';
 import { getSupabaseBlogPosts } from '../../utils/blogPosts';
+import { formatGoogleReviewCount, getGoogleReviews, stars } from '../../utils/googlePlaces';
+import { publicWorkDescription } from '../../utils/publicExcerpt';
 import { COLORAUTO_AREA_SERVED } from '../../utils/seo';
 import { isAutomotiveTintWork, PUBLIC_CONTACT_EMAIL } from '../../utils/siteContact';
 import WindowTintStartingPrices from '../../components/common/WindowTintStartingPrices.astro';
+
+const placeReviews = await getGoogleReviews();
+const reviewCountLabel = formatGoogleReviewCount(placeReviews.reviewCount);
+const ratingLabel = placeReviews.rating.toFixed(1);
+const pageTitle = `Window Tinting Grand Junction | XPEL from $280 | ${ratingLabel} (${reviewCountLabel})`;
+const pageDescription = `XPEL window tinting in Grand Junction from $280. Rated ${ratingLabel} from ${reviewCountLabel} Google reviews. Same-week appointments and same-day install once scheduled.`;
+const whereQuestion = 'Where can I get window tinting in Grand Junction?';
+const whereAnswer =
+  'ColorAuto Detailing at 562 S Westgate Drive, Grand Junction, CO 81505 installs XPEL window tint for Grand Junction, Fruita, Clifton, Palisade, and Mesa County. Same-week appointments are usually available. Once you are scheduled, most installs are finished the same day. Call 970-628-1505 or request a quote online.';
+const howLongAnswer =
+  'Most vehicles take 1.5–3 hours depending on the number of windows and film type. Same-week appointments are usually available, and once you are scheduled you can drop off in the morning and pick up the same day.';
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -15,10 +28,10 @@ const faqSchema = {
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Where can I get window tinting near me in Grand Junction?",
+      "name": whereQuestion,
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "ColorAuto Detailing at 562 S Westgate Drive, Grand Junction, CO 81505 is a local window tint shop serving Grand Junction, Fruita, Clifton, Palisade, and Mesa County. We install XPEL PRIME automotive, home, and office film with same-week scheduling. Call 970-628-1505 or request a quote online."
+        "text": whereAnswer
       }
     },
     {
@@ -42,7 +55,7 @@ const faqSchema = {
       "name": "How long does window tinting take?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Most vehicles take 1.5–3 hours depending on the number of windows and film type. You can drop off in the morning and pick up the same day."
+        "text": howLongAnswer
       }
     },
     {
@@ -82,7 +95,12 @@ const tintPosts = [
       slug: post.slug,
       data: {
         title: post.title,
-        description: post.description,
+        description: publicWorkDescription({
+          description: post.description,
+          summary: post.projectSummary,
+          title: post.title,
+          location: post.location,
+        }),
         publishDate: post.publishDate,
         image: post.image,
         imageAlt: post.imageAlt,
@@ -99,7 +117,11 @@ const tintPosts = [
       slug: post.slug,
       data: {
         title: post.data.title,
-        description: post.data.description,
+        description: publicWorkDescription({
+          description: post.data.description,
+          title: post.data.title,
+          location: post.data.location,
+        }),
         publishDate: post.data.publishDate,
         image: post.data.image,
         imageAlt: post.data.imageAlt,
@@ -112,20 +134,18 @@ const tintPosts = [
 ---
 
 <PublicLayout
-  title="Window Tinting in Grand Junction, CO | Color Auto Detailing"
-  description="Window tinting in Grand Junction from $280. XPEL ceramic Prime CS, XR & XR+ — Colorado-legal installs, lifetime warranty. Free quotes."
+  title={pageTitle}
+  description={pageDescription}
   keywords={[
-    'Grand Junction window tinting',
-    'window tinting near me',
-    'window tint near me',
-    'window tinting near me Grand Junction',
-    'car window tinting near me',
+    'window tinting Grand Junction',
+    'Grand Junction window tint',
+    'XPEL window tint Grand Junction',
     'window tinting Grand Junction CO',
+    'car window tint Grand Junction',
     'auto window tint Grand Junction',
-    'home window tint',
-    'office window tint',
-    'XPEL window tint',
-    'ceramic window tint near me'
+    'ceramic window tint Grand Junction',
+    'home window tint Grand Junction',
+    'office window tint Grand Junction'
   ]}
   image="/images/primexr.jpg"
 >
@@ -136,19 +156,26 @@ const tintPosts = [
   ]} />
   <ServicePageHero
     title="Window Tinting in Grand Junction, CO"
-    subtitle="Local XPEL ceramic and carbon tint for cars, homes, and offices — the shop Western Slope customers find when they search window tinting near me."
+    subtitle="XPEL ceramic and carbon tint for cars, homes, and offices in Grand Junction. Same-week appointments are usually open, and installation is the same day once you are scheduled."
     image="/images/primexr.jpg"
-    imageAlt="Window tinting near me — XPEL install at ColorAuto Detailing in Grand Junction, Colorado"
+    imageAlt="XPEL window tint installation at ColorAuto Detailing in Grand Junction, Colorado"
     badge="Prime XR"
-  />
+  >
+    <p slot="proof" class="ca-hero-split__proof">
+      <a href={placeReviews.reviewsUri} target="_blank" rel="noopener noreferrer">
+        <span class="ca-hero-split__stars" aria-hidden="true">{stars(placeReviews.rating)}</span>
+        <span>{ratingLabel} from {reviewCountLabel} Google reviews</span>
+      </a>
+    </p>
+  </ServicePageHero>
 
   <section class="ca-service-page"><div class="ca-service-page__inner max-w-7xl mx-auto px-4 py-12">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
       <!-- Left Column -->
       <div>
-        <h2 class="text-3xl font-bold mb-6">Window Tinting Near Me — Grand Junction Shop</h2>
+        <h2 class="text-3xl font-bold mb-6">Window Tinting in Grand Junction</h2>
         <p class="text-lg text-gray-700 mb-6">
-          If you searched for <strong>window tinting near me</strong>, you&apos;re in the right place. ColorAuto is at 562 S Westgate Drive in Grand Junction — not a national chain, but your local XPEL installer for automotive, residential, and commercial tint across Mesa County.
+          ColorAuto Detailing installs XPEL window tint at 562 S Westgate Drive in Grand Junction. We are a local shop for automotive, residential, and commercial film across Mesa County.
         </p>
         <p class="text-lg text-gray-700 mb-6">
           Our premium films add UV protection, heat rejection, glare control, and privacy for your vehicle, home, or office — with lifetime warranty options on XPEL PRIME automotive film.
@@ -205,7 +232,7 @@ const tintPosts = [
             <strong>Colorado Law:</strong> Colorado allows 27% VLT on front side windows, and any darkness on rear and back windows. We ensure every install meets state regulations.
           </p>
           <p class="text-sm text-gray-700">
-            <strong>Install time:</strong> Most vehicles take 1.5–3 hours depending on the number of windows and film type. You can drop off in the morning and pick up the same day.
+            <strong>Scheduling:</strong> {howLongAnswer}
           </p>
           <p class="text-sm text-gray-700">
             <strong>Aftercare:</strong> For optimal results, keep windows fully closed for at least 48 hours following installation. Any residual moisture between the film and glass will cure out naturally over 5–7 days. All installations are backed by a lifetime warranty for your peace of mind.
@@ -475,7 +502,7 @@ const tintPosts = [
     <div class="max-w-4xl mx-auto px-4 text-center">
       <h2 class="text-2xl font-bold mb-4">Areas We Serve</h2>
       <p class="text-gray-700 mb-6 leading-relaxed">
-        Customers and property owners throughout the Grand Valley choose us for window tinting near me results — convenient to Horizon Drive, downtown Grand Junction, and I-70 corridor traffic.
+        Drivers and property owners throughout the Grand Valley come to our Grand Junction shop for window tint — convenient to Horizon Drive, downtown, and the I-70 corridor.
       </p>
       <p class="text-gray-600 text-sm">
         Grand Junction · Fruita · Clifton · Palisade · Orchard Mesa · Redlands · Loma · Mack · Mesa County · Western Colorado
@@ -495,11 +522,11 @@ const tintPosts = [
       <div class="space-y-4" id="faq-list">
         <div class="border border-gray-200 rounded-lg">
           <button class="faq-toggle w-full text-left px-6 py-4 font-semibold text-lg flex justify-between items-center cursor-pointer bg-transparent border-0">
-            Where can I get window tinting near me in Grand Junction?
+            {whereQuestion}
             <span class="text-blue-600 text-2xl">+</span>
           </button>
           <div class="faq-answer px-6 text-gray-600">
-            ColorAuto Detailing at 562 S Westgate Drive, Grand Junction, CO 81505. We&apos;re an XPEL-certified shop with same-week automotive, home, and office tint appointments. Call <a href="tel:970-628-1505" class="text-blue-600 font-semibold hover:underline">970-628-1505</a> or use the booking form on this page.
+            ColorAuto Detailing is at 562 S Westgate Drive, Grand Junction, CO 81505. We install XPEL film for automotive, home, and office tint across Mesa County. Same-week appointments are usually available, and once you are scheduled most installs are finished the same day. Call <a href="tel:970-628-1505" class="text-blue-600 font-semibold hover:underline">970-628-1505</a> or use the booking form on this page.
           </div>
         </div>
         <div class="border border-gray-200 rounded-lg">
@@ -526,7 +553,7 @@ const tintPosts = [
             <span class="text-blue-600 text-2xl">+</span>
           </button>
           <div class="faq-answer px-6 text-gray-600">
-            Most vehicles take 1.5–3 hours depending on the number of windows and film type. You can drop off in the morning and pick up the same day.
+            {howLongAnswer}
           </div>
         </div>
         <div class="border border-gray-200 rounded-lg">
@@ -707,6 +734,12 @@ const tintPosts = [
       "@type": ["AutomotiveBusiness", "LocalBusiness"],
       name: "ColorAuto Detailing",
       telephone: "970-628-1505",
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: placeReviews.rating,
+        bestRating: 5,
+        reviewCount: placeReviews.reviewCount,
+      },
       address: {
         "@type": "PostalAddress",
         streetAddress: "562 S Westgate Drive",
