@@ -8,7 +8,13 @@ import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
 
 import tailwindcss from '@tailwindcss/vite';
-import { listLocalWorkSlugs, listSupabaseWorkSlugs, workPostUrls } from './src/utils/workSitemapPages.ts';
+import {
+  listLocalWorkSitemapEntries,
+  listSupabaseWorkSitemapEntries,
+  mergeWorkSitemapEntries,
+  workPostUrls,
+  workSitemapLastmodByUrl,
+} from './src/utils/workSitemapPages.ts';
 
 /**
  * Server output does not expand /work/[slug]. customPages adds those posts at
@@ -28,8 +34,11 @@ function includeInSitemap(page) {
 }
 
 const blogDir = path.join(path.dirname(fileURLToPath(import.meta.url)), 'src/content/blog');
-const workSlugs = new Set(await listLocalWorkSlugs(blogDir));
-for (const slug of await listSupabaseWorkSlugs()) workSlugs.add(slug);
+const workEntries = mergeWorkSitemapEntries([
+  ...(await listLocalWorkSitemapEntries(blogDir)),
+  ...(await listSupabaseWorkSitemapEntries()),
+]);
+const workLastmodByUrl = workSitemapLastmodByUrl(workEntries);
 
 // https://astro.build/config
 export default defineConfig({
@@ -49,7 +58,12 @@ export default defineConfig({
     react(),
     sitemap({
       filter: includeInSitemap,
-      customPages: workPostUrls(workSlugs),
+      customPages: workPostUrls(workEntries.map((entry) => entry.slug)),
+      serialize(item) {
+        const lastmod = workLastmodByUrl.get(item.url);
+        if (lastmod) item.lastmod = lastmod;
+        return item;
+      },
     }),
   ],
 

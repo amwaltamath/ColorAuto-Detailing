@@ -1,6 +1,6 @@
 ---
-title: "2025 Subaru Crosstrek Level 1 Ceramic Coating & PRIME XR+ Tint"
-description: "2025 Subaru Crosstrek protected with Level 1 ceramic coating and PRIME XR+ tint on every window in Grand Junction. Ultimate heat rejection, UV protection, and easy maintenance."
+title: "2025 Subaru Crosstrek Ceramic Coating & PRIME XR+ Tint — Grand Junction"
+description: "2025 Subaru Crosstrek Level 1 ceramic coating and XPEL PRIME XR+ tint on every window at ColorAuto in Grand Junction, CO. Heat rejection, UV protection, and easy maintenance on the Western Slope."
 publishDate: 2026-01-29
 image: "/images/2025 Subaru Crosstrek.jpg"
 imageAlt: "2025 Subaru Crosstrek with ceramic coating and PRIME XR+ tint"

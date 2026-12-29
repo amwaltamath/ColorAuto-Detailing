@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import { ChatWidget } from '../components/features/ChatWidget';
 import { GA_MEASUREMENT_ID, GOOGLE_ADS_ID } from '../utils/googleLead';
-import { SITE_ORIGIN, COLORAUTO_AREA_SERVED, canonicalUrlForPath, normalizeCanonicalUrl } from '../utils/seo';
+import { SITE_ORIGIN, COLORAUTO_AREA_SERVED, canonicalUrlForPath, normalizeCanonicalUrl, LOCAL_BUSINESS_ID } from '../utils/seo';
 import { PUBLIC_CONTACT_EMAIL } from '../utils/siteContact';
 
 interface Props {
@@ -140,6 +140,7 @@ const ogImage = image ? new URL(image, SITE_ORIGIN).href : `${SITE_ORIGIN}/image
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": ["AutomotiveBusiness", "LocalBusiness"],
+      "@id": LOCAL_BUSINESS_ID,
       name: "ColorAuto Detailing",
       alternateName: ["Color Auto Detailing", "ColorAuto"],
       description: "Professional auto detailing, paint protection film (PPF), ceramic coating, and window tinting in Grand Junction, CO.",
