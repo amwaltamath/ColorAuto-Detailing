@@ -1,0 +1,384 @@
+/* Scroll-driven services lockup — adapted from Dynamic Content Lockups (view-timeline) */
+
+.ca-services-lockup {
+  --ca-lockup-nav-offset: 0px;
+  --ca-lockup-section-min: max(28rem, 100dvb);
+  --ca-lockup-accent: #60a5fa;
+  --ca-lockup-accent-soft: #93c5fd;
+  --ca-lockup-ink: #f8fafc;
+  --ca-lockup-muted: rgba(226, 232, 240, 0.78);
+  position: relative;
+  display: grid;
+  color: var(--ca-lockup-ink);
+  background: #0b1220;
+  min-block-size: var(--ca-lockup-section-min);
+}
+
+.ca-services-lockup > * {
+  grid-area: 1 / 1;
+}
+
+.ca-services-lockup__backdrop {
+  position: sticky;
+  inset-block-start: 0;
+  block-size: var(--ca-lockup-section-min);
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(900px 520px at 12% -10%, rgba(37, 99, 235, 0.22), transparent 62%),
+    radial-gradient(700px 480px at 88% 110%, rgba(15, 23, 42, 0.5), transparent 55%),
+    linear-gradient(165deg, #0b1220 0%, #111827 48%, #0f172a 100%);
+  isolation: isolate;
+}
+
+.ca-services-lockup__backdrop::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/images/background.jpg') center / cover no-repeat;
+  opacity: 0.1;
+}
+
+.ca-services-lockup__shell {
+  position: relative;
+  z-index: 1;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 3.5rem 1rem 4rem;
+}
+
+.ca-services-lockup__intro {
+  max-width: 40rem;
+  margin-bottom: 2.5rem;
+}
+
+.ca-services-lockup__eyebrow {
+  display: inline-block;
+  padding: 0.3rem 0.85rem;
+  margin-bottom: 0.85rem;
+  background: rgba(37, 99, 235, 0.14);
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  border-radius: 999px;
+  color: var(--ca-lockup-accent-soft);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ca-services-lockup__title {
+  font-size: clamp(1.75rem, 4vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: 0.65rem;
+}
+
+.ca-services-lockup__lede {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ca-lockup-muted);
+}
+
+.ca-services-lockup__grid {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (width >= 60rem) {
+  .ca-services-lockup__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 2.5rem;
+  }
+}
+
+.ca-services-lockup__copy-col {
+  display: grid;
+  gap: 0;
+}
+
+.ca-services-lockup__block {
+  display: grid;
+  gap: 1.25rem;
+  padding-block: clamp(2.5rem, 8cqi, 4rem);
+  padding-inline: clamp(0.5rem, 2cqi, 1.25rem);
+}
+
+@media (width >= 60rem) {
+  .ca-services-lockup__block {
+    min-block-size: 100cqb;
+    place-items: center end;
+    padding-inline: 1.5rem;
+  }
+}
+
+.ca-services-lockup__mobile-photo {
+  inline-size: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+@media (width >= 60rem) {
+  .ca-services-lockup__mobile-photo {
+    display: none;
+  }
+}
+
+.ca-services-lockup__meta {
+  display: grid;
+  gap: 0.85rem;
+  max-inline-size: 34rem;
+}
+
+@media (width >= 60rem) {
+  .ca-services-lockup__meta {
+    text-align: right;
+  }
+}
+
+.ca-services-lockup__headline {
+  font-size: clamp(1.45rem, 3.2vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: pretty;
+}
+
+.ca-services-lockup__highlight {
+  background: var(--ca-lockup-block-gradient, linear-gradient(135deg, #60a5fa, #2563eb));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.ca-services-lockup__pitch {
+  font-size: clamp(0.95rem, 2vw, 1.05rem);
+  line-height: 1.6;
+  color: var(--ca-lockup-muted);
+  text-wrap: pretty;
+}
+
+.ca-services-lockup__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 0.85rem;
+  align-items: center;
+}
+
+@media (width >= 60rem) {
+  .ca-services-lockup__actions {
+    justify-content: flex-end;
+  }
+}
+
+.ca-services-lockup__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.25rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ca-services-lockup__cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.45);
+}
+
+.ca-services-lockup__link {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ca-lockup-accent-soft);
+  text-decoration: none;
+}
+
+.ca-services-lockup__link:hover {
+  text-decoration: underline;
+}
+
+.ca-services-lockup__visual {
+  display: none;
+}
+
+@media (width >= 60rem) {
+  .ca-services-lockup__visual {
+    display: grid;
+    position: sticky;
+    top: 0;
+    block-size: var(--ca-lockup-section-min);
+    align-self: start;
+    container-type: size;
+  }
+}
+
+.ca-services-lockup__cards {
+  container-type: size;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  block-size: 100%;
+}
+
+.ca-services-lockup__cards > * {
+  grid-area: 1 / 1;
+}
+
+.ca-services-lockup__card {
+  aspect-ratio: 1;
+  inline-size: min(70cqi, 24rem);
+  border-radius: 0.85rem;
+  overflow: hidden;
+  box-shadow: 0 28px 56px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  scale: 0.4;
+}
+
+.ca-services-lockup__card img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* Static stacked layout (default + Firefox) */
+.ca-services-lockup__card--1 {
+  scale: 1;
+  translate: 0 0;
+  opacity: 1;
+  z-index: 4;
+}
+
+.ca-services-lockup__card--2 {
+  translate: -35cqi 30cqb;
+  opacity: 0.35;
+  z-index: 3;
+}
+
+.ca-services-lockup__card--3 {
+  translate: 0 50cqb;
+  opacity: 0.5;
+  z-index: 2;
+}
+
+.ca-services-lockup__card--4 {
+  translate: 45cqi 40cqb;
+  opacity: 0.5;
+  z-index: 1;
+}
+
+.ca-services-lockup__block--1 {
+  --ca-lockup-block-gradient: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
+}
+
+.ca-services-lockup__block--2 {
+  --ca-lockup-block-gradient: linear-gradient(135deg, #34d399 0%, #2563eb 100%);
+}
+
+.ca-services-lockup__block--3 {
+  --ca-lockup-block-gradient: linear-gradient(135deg, #93c5fd 0%, #1e40af 100%);
+}
+
+.ca-services-lockup__block--4 {
+  --ca-lockup-block-gradient: linear-gradient(135deg, #a78bfa 0%, #2563eb 100%);
+}
+
+@supports (animation-timeline: scroll()) {
+  .ca-services-lockup {
+    timeline-scope: --ca-lock-1, --ca-lock-2, --ca-lock-3, --ca-lock-4;
+  }
+
+  .ca-services-lockup__block--1 {
+    view-timeline-name: --ca-lock-1;
+  }
+
+  .ca-services-lockup__block--2 {
+    view-timeline-name: --ca-lock-2;
+  }
+
+  .ca-services-lockup__block--3 {
+    view-timeline-name: --ca-lock-3;
+  }
+
+  .ca-services-lockup__block--4 {
+    view-timeline-name: --ca-lock-4;
+  }
+
+  .ca-services-lockup__card {
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+  }
+
+  .ca-services-lockup__card--1 {
+    animation-timeline: --ca-lock-1;
+    animation-name: ca-lockup-slide-first;
+  }
+
+  .ca-services-lockup__card--2 {
+    animation-timeline: --ca-lock-2;
+    animation-name: ca-lockup-slide-card;
+  }
+
+  .ca-services-lockup__card--3 {
+    animation-timeline: --ca-lock-3;
+    animation-name: ca-lockup-slide-card;
+  }
+
+  .ca-services-lockup__card--4 {
+    animation-timeline: --ca-lock-4;
+    animation-name: ca-lockup-slide-card;
+  }
+
+  @keyframes ca-lockup-slide-first {
+    50% {
+      translate: 0 0;
+      opacity: 1;
+    }
+
+    90% {
+      translate: 0 -50cqi;
+      scale: 0.6;
+    }
+
+    100% {
+      translate: 0 -100cqi;
+      opacity: 0;
+    }
+  }
+
+  @keyframes ca-lockup-slide-card {
+    50% {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+    }
+
+    90% {
+      opacity: 0.5;
+      scale: 0.6;
+      translate: 0 -50cqb;
+    }
+
+    100% {
+      translate: 0 -100cqi;
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ca-services-lockup__card {
+      animation: none !important;
+    }
+  }
+}

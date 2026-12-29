@@ -7,6 +7,7 @@ import HeroDetailingVisual from '../components/features/HeroDetailingVisual.astr
 import ServiceGlassCard from '../components/common/ServiceGlassCard.astro';
 import GlassLocationBar from '../components/common/GlassLocationBar.astro';
 import GlassHighlightsBar from '../components/common/GlassHighlightsBar.astro';
+import ServicesScrollShowcase from '../components/features/ServicesScrollShowcase.astro';
 import '../styles/hero-split.css';
 import '../styles/glass-services.css';
 import '../styles/service-page-glass.css';
@@ -65,6 +66,8 @@ const reviewCountLabel = formatGoogleReviewCount(placeReviews.reviewCount);
 
   <GlassLocationBar />
   <GlassHighlightsBar />
+
+  <ServicesScrollShowcase />
 
   <!-- Services -->
   <section class="ca-glass-section">
