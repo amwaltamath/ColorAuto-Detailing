@@ -1,7 +1,8 @@
 /* Scroll-driven services lockup — adapted from Dynamic Content Lockups (view-timeline) */
 
 .ca-services-lockup {
-  --ca-lockup-nav-offset: 0px;
+  --ca-lockup-header-offset: 4.5rem;
+  --ca-lockup-card-peek: 0.65rem;
   --ca-lockup-section-min: max(28rem, 100dvb);
   --ca-lockup-accent: #60a5fa;
   --ca-lockup-accent-soft: #93c5fd;
@@ -99,27 +100,128 @@
 }
 
 .ca-services-lockup__block {
-  display: grid;
-  gap: 1.25rem;
-  padding-block: clamp(2.5rem, 8cqi, 4rem);
-  padding-inline: clamp(0.5rem, 2cqi, 1.25rem);
+  display: block;
+  position: relative;
+  z-index: var(--ca-lockup-stack-z, 1);
+  padding-inline: clamp(0.25rem, 2cqi, 0.75rem);
+}
+
+@media (width < 60rem) {
+  .ca-services-lockup {
+    min-block-size: auto;
+  }
+
+  .ca-services-lockup__backdrop {
+    position: absolute;
+    inset: 0;
+    block-size: 100%;
+    min-block-size: 100%;
+  }
+
+  .ca-services-lockup__copy-col {
+    padding-block-end: max(8vh, 3rem);
+  }
+
+  .ca-services-lockup__block {
+    padding-block-end: 0;
+  }
+
+  /* Pull each following card up so it slides over the still-pinned previous card */
+  .ca-services-lockup__block:not(:first-child) {
+    margin-block-start: calc(-100svh + var(--ca-lockup-header-offset) + 21rem);
+  }
+
+  .ca-services-lockup__block-rail {
+    min-block-size: calc(100svh - var(--ca-lockup-header-offset) + 6rem);
+    pointer-events: none;
+  }
+
+  .ca-services-lockup__block-rail > * {
+    pointer-events: auto;
+  }
+
+  .ca-services-lockup__block--4 .ca-services-lockup__block-rail {
+    min-block-size: calc(70svh - var(--ca-lockup-header-offset));
+  }
+
+  .ca-services-lockup__mobile-stack-card {
+    position: sticky;
+    top: calc(
+      var(--ca-lockup-header-offset) + var(--ca-lockup-stack-index, 0) * var(--ca-lockup-card-peek)
+    );
+    z-index: var(--ca-lockup-stack-z, 1);
+    padding-block-end: 0.35rem;
+  }
+
+  .ca-services-lockup__mobile-stack-surface {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    max-block-size: calc(
+      100svh - var(--ca-lockup-header-offset) - (3 * var(--ca-lockup-card-peek)) - 0.75rem
+    );
+    padding: 0.85rem;
+    border-radius: 1rem;
+    background: linear-gradient(165deg, rgba(17, 24, 39, 0.96) 0%, rgba(15, 23, 42, 0.98) 100%);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    box-shadow:
+      0 24px 48px rgba(0, 0, 0, 0.42),
+      0 0 0 1px rgba(37, 99, 235, 0.08) inset;
+    transform-origin: center top;
+  }
+
+  .ca-services-lockup__mobile-photo {
+    flex: 0 1 auto;
+    inline-size: 100%;
+    max-block-size: min(34svh, 15.5rem);
+    aspect-ratio: 4 / 3;
+    border-radius: 0.65rem;
+    overflow: hidden;
+    border: 1px solid rgba(148, 163, 184, 0.15);
+  }
+
+  .ca-services-lockup__mobile-photo img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    transform-origin: center center;
+    will-change: transform;
+  }
+
+  .ca-services-lockup__meta {
+    flex: 1 1 auto;
+    min-block-size: 0;
+  }
+
+  .ca-services-lockup__headline {
+    font-size: clamp(1.25rem, 5vw, 1.45rem);
+  }
+
+  .ca-services-lockup__pitch {
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
 }
 
 @media (width >= 60rem) {
   .ca-services-lockup__block {
+    display: grid;
+    gap: 1.25rem;
+    padding-block: clamp(2.5rem, 8cqi, 4rem);
+    padding-inline: 1.5rem;
     min-block-size: 100cqb;
     place-items: center end;
-    padding-inline: 1.5rem;
+  }
+
+  .ca-services-lockup__block-rail,
+  .ca-services-lockup__mobile-stack-card,
+  .ca-services-lockup__mobile-stack-surface {
+    display: contents;
   }
 }
 
 .ca-services-lockup__mobile-photo {
   inline-size: 100%;
-  aspect-ratio: 4 / 5;
-  border-radius: 0.75rem;
-  overflow: hidden;
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(148, 163, 184, 0.2);
 }
 
 @media (width >= 60rem) {
@@ -301,43 +403,109 @@
 
   .ca-services-lockup__block--1 {
     view-timeline-name: --ca-lock-1;
+    view-timeline-axis: block;
   }
 
   .ca-services-lockup__block--2 {
     view-timeline-name: --ca-lock-2;
+    view-timeline-axis: block;
   }
 
   .ca-services-lockup__block--3 {
     view-timeline-name: --ca-lock-3;
+    view-timeline-axis: block;
   }
 
   .ca-services-lockup__block--4 {
     view-timeline-name: --ca-lock-4;
+    view-timeline-axis: block;
   }
 
-  .ca-services-lockup__card {
-    animation-timing-function: linear;
-    animation-fill-mode: forwards;
+  /* Desktop sticky image stack */
+  @media (width >= 60rem) {
+    .ca-services-lockup__card {
+      animation-timing-function: linear;
+      animation-fill-mode: forwards;
+    }
+
+    .ca-services-lockup__card--1 {
+      animation-timeline: --ca-lock-1;
+      animation-name: ca-lockup-slide-first;
+    }
+
+    .ca-services-lockup__card--2 {
+      animation-timeline: --ca-lock-2;
+      animation-name: ca-lockup-slide-card;
+    }
+
+    .ca-services-lockup__card--3 {
+      animation-timeline: --ca-lock-3;
+      animation-name: ca-lockup-slide-card;
+    }
+
+    .ca-services-lockup__card--4 {
+      animation-timeline: --ca-lock-4;
+      animation-name: ca-lockup-slide-card;
+    }
   }
 
-  .ca-services-lockup__card--1 {
-    animation-timeline: --ca-lock-1;
-    animation-name: ca-lockup-slide-first;
-  }
+  /* Mobile stacking cards — recede + photo parallax */
+  @media (width < 60rem) {
+    .ca-services-lockup__block--1 .ca-services-lockup__mobile-stack-surface {
+      animation-timeline: --ca-lock-2;
+      animation-name: ca-mobile-recede;
+      animation-range: entry 0% cover 40%;
+      animation-timing-function: linear;
+      animation-fill-mode: forwards;
+    }
 
-  .ca-services-lockup__card--2 {
-    animation-timeline: --ca-lock-2;
-    animation-name: ca-lockup-slide-card;
-  }
+    .ca-services-lockup__block--2 .ca-services-lockup__mobile-stack-surface {
+      animation-timeline: --ca-lock-3;
+      animation-name: ca-mobile-recede;
+      animation-range: entry 0% cover 40%;
+      animation-timing-function: linear;
+      animation-fill-mode: forwards;
+    }
 
-  .ca-services-lockup__card--3 {
-    animation-timeline: --ca-lock-3;
-    animation-name: ca-lockup-slide-card;
-  }
+    .ca-services-lockup__block--3 .ca-services-lockup__mobile-stack-surface {
+      animation-timeline: --ca-lock-4;
+      animation-name: ca-mobile-recede;
+      animation-range: entry 0% cover 40%;
+      animation-timing-function: linear;
+      animation-fill-mode: forwards;
+    }
 
-  .ca-services-lockup__card--4 {
-    animation-timeline: --ca-lock-4;
-    animation-name: ca-lockup-slide-card;
+    .ca-services-lockup__block--1 .ca-services-lockup__mobile-photo img {
+      animation-timeline: --ca-lock-1;
+      animation-name: ca-mobile-photo-parallax;
+      animation-range: cover 10% cover 90%;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+    }
+
+    .ca-services-lockup__block--2 .ca-services-lockup__mobile-photo img {
+      animation-timeline: --ca-lock-2;
+      animation-name: ca-mobile-photo-parallax;
+      animation-range: cover 10% cover 90%;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+    }
+
+    .ca-services-lockup__block--3 .ca-services-lockup__mobile-photo img {
+      animation-timeline: --ca-lock-3;
+      animation-name: ca-mobile-photo-parallax;
+      animation-range: cover 10% cover 90%;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+    }
+
+    .ca-services-lockup__block--4 .ca-services-lockup__mobile-photo img {
+      animation-timeline: --ca-lock-4;
+      animation-name: ca-mobile-photo-parallax;
+      animation-range: cover 10% cover 90%;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+    }
   }
 
   @keyframes ca-lockup-slide-first {
@@ -376,8 +544,36 @@
     }
   }
 
+  @keyframes ca-mobile-recede {
+    0% {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    100% {
+      transform: scale(0.92);
+      opacity: 0.58;
+    }
+  }
+
+  @keyframes ca-mobile-photo-parallax {
+    0% {
+      transform: scale(1);
+    }
+
+    50% {
+      transform: scale(1.045);
+    }
+
+    100% {
+      transform: scale(1.02);
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .ca-services-lockup__card {
+    .ca-services-lockup__card,
+    .ca-services-lockup__mobile-stack-surface,
+    .ca-services-lockup__mobile-photo img {
       animation: none !important;
     }
   }

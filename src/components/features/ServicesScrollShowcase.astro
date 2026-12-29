@@ -100,34 +100,41 @@ const services: ServiceBlock[] = [
           <article
             class={`ca-services-lockup__block ca-services-lockup__block--${index + 1}`}
             id={`ca-service-${service.id}`}
+            style={`--ca-lockup-stack-index: ${index}; --ca-lockup-stack-z: ${index + 1};`}
           >
-            <div class="ca-services-lockup__mobile-photo">
-              <img
-                src={service.image}
-                alt={service.alt}
-                width={service.width}
-                height={service.height}
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="ca-services-lockup__meta">
-              <h3 class="ca-services-lockup__headline">
-                {service.headline}{' '}
-                <span class="ca-services-lockup__highlight">{service.highlight}</span>
-              </h3>
-              <p class="ca-services-lockup__pitch">{service.pitch}</p>
-              <div class="ca-services-lockup__actions">
-                <button type="button" class="ca-services-lockup__cta" data-quote-popup>
-                  Get a Quote
-                </button>
-                <a class="ca-services-lockup__link" href={service.serviceHref}>
-                  {service.serviceLabel} →
-                </a>
-                <a class="ca-services-lockup__link" href={service.workHref}>
-                  {service.workLabel} →
-                </a>
+            <div class="ca-services-lockup__block-rail">
+              <div class="ca-services-lockup__mobile-stack-card">
+                <div class="ca-services-lockup__mobile-stack-surface">
+              <div class="ca-services-lockup__mobile-photo">
+                <img
+                  src={service.image}
+                  alt={service.alt}
+                  width={service.width}
+                  height={service.height}
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
+              <div class="ca-services-lockup__meta">
+                <h3 class="ca-services-lockup__headline">
+                  {service.headline}{' '}
+                  <span class="ca-services-lockup__highlight">{service.highlight}</span>
+                </h3>
+                <p class="ca-services-lockup__pitch">{service.pitch}</p>
+                <div class="ca-services-lockup__actions">
+                  <button type="button" class="ca-services-lockup__cta" data-quote-popup>
+                    Get a Quote
+                  </button>
+                  <a class="ca-services-lockup__link" href={service.serviceHref}>
+                    {service.serviceLabel} →
+                  </a>
+                  <a class="ca-services-lockup__link" href={service.workHref}>
+                    {service.workLabel} →
+                  </a>
+                </div>
+                </div>
+              </div>
+            </div>
             </div>
           </article>
         ))}
