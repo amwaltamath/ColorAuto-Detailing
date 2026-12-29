@@ -1,6 +1,6 @@
 ---
 title: "2026 Corvette Stingray Drivers Protection Package with XPEL Ultimate+ PPF"
-description: "2026 Corvette Stingray protected with XPEL Ultimate+ Paint Protection Film for complete rock chip coverage. Premium paint protection film for high-impact areas."
+description: "2026 Corvette Stingray Drivers Protection Package with XPEL Ultimate+ PPF at ColorAuto in Grand Junction, CO. Rock chip coverage for high-impact areas on the Western Slope."
 publishDate: 2026-03-10
 image: "/images/blog/colorppf/2026corvetcolorppf.jpg"
 imageAlt: "2026 Corvette Stingray with Drivers Protection Package XPEL Ultimate+ Paint Protection Film"

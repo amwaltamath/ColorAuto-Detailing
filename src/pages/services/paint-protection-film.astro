@@ -2,6 +2,7 @@
 import PublicLayout from '../../layouts/PublicLayout.astro';
 import Breadcrumbs from '../../components/common/Breadcrumbs.astro';
 import ServicePageHero from '../../components/common/ServicePageHero.astro';
+import RecentWorkProjects from '../../components/common/RecentWorkProjects.astro';
 import '../../styles/service-page-glass.css';
 ---
 
@@ -388,6 +389,15 @@ import '../../styles/service-page-glass.css';
       </div>
     </div>
   </section>
+
+  <RecentWorkProjects
+    categories={['ppf', 'color-ppf']}
+    limit={6}
+    heading="Recent PPF Projects"
+    subheading="Full-front and driver's-package XPEL installs from our Grand Junction shop."
+    viewAllHref="/work?category=ppf"
+    viewAllLabel="View all PPF projects"
+  />
 
   <!-- Related Services -->
   <section class="ca-service-page py-12">

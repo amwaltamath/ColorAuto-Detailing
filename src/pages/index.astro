@@ -2,6 +2,7 @@
 import PublicLayout from '../layouts/PublicLayout.astro';
 import GoogleReviews from '../components/common/GoogleReviews.astro';
 import GrandJunctionDetailingShowcase from '../components/features/GrandJunctionDetailingShowcase.astro';
+import RecentWorkProjects from '../components/common/RecentWorkProjects.astro';
 import HeroDetailingVisual from '../components/features/HeroDetailingVisual.astro';
 import ServiceGlassCard from '../components/common/ServiceGlassCard.astro';
 import GlassLocationBar from '../components/common/GlassLocationBar.astro';
@@ -187,6 +188,14 @@ const reviewCountLabel = formatGoogleReviewCount(placeReviews.reviewCount);
       </div>
     </div>
   </section>
+
+  <RecentWorkProjects
+    limit={6}
+    heading="Recent Work in Grand Junction"
+    subheading="Real tint, PPF, ceramic coating, and detailing projects from our shop on the Western Slope — with photos and install details."
+    viewAllHref="/our-work"
+    viewAllLabel="See our work gallery"
+  />
 
   <GrandJunctionDetailingShowcase />
 

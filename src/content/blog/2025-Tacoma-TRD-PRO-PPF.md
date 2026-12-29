@@ -1,6 +1,6 @@
 ---
-title: "2025 Tacoma TRD PRO Full Front PPF & Ceramic Coating"
-description: "Complete front-end paint protection film installation and ceramic coating on a 2025 Toyota Tacoma TRD PRO in Grand Junction. Ultimate protection for off-road adventures."
+title: "2025 Toyota Tacoma TRD PRO Full Front PPF — Grand Junction"
+description: "2025 Toyota Tacoma TRD PRO full-front XPEL Ultimate+ paint protection film and ceramic coating at ColorAuto in Grand Junction, CO. Off-road-ready chip protection on the Western Slope."
 publishDate: 2026-01-10
 image: "/images/Tacoma TRD PRO  PPF.jpg"
 imageAlt: "2025 Toyota Tacoma TRD PRO with full front PPF and ceramic coating"

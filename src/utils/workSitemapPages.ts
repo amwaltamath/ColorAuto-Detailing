@@ -1,17 +1,45 @@
-import { readdir } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
+import { join } from 'node:path';
 import { createClient } from '@supabase/supabase-js';
 import { sanitizeEnv } from './envSanitize';
 import { SITE_ORIGIN } from './seo';
 
+export type WorkSitemapEntry = {
+  slug: string;
+  lastmod: Date;
+};
+
 /**
  * Local /work/ ids match Astro content-collection slugs: the filename, lowercased.
- * Mixed-case filenames 302 away from /work/<File-Name>, so the sitemap must use the slug.
+ * Mixed-case filenames should 301 to the lowercase URL; the sitemap must use that slug.
  */
 export async function listLocalWorkSlugs(blogDir: string): Promise<string[]> {
+  const entries = await listLocalWorkSitemapEntries(blogDir);
+  return entries.map((entry) => entry.slug);
+}
+
+function parsePublishDate(raw: string | undefined): Date {
+  if (!raw) return new Date(0);
+  const date = new Date(raw.trim());
+  return Number.isNaN(date.getTime()) ? new Date(0) : date;
+}
+
+export async function listLocalWorkSitemapEntries(blogDir: string): Promise<WorkSitemapEntry[]> {
   const files = await readdir(blogDir);
-  return files
-    .filter((file) => /\.(md|mdx)$/i.test(file))
-    .map((file) => file.replace(/\.(md|mdx)$/i, '').toLowerCase());
+  const entries: WorkSitemapEntry[] = [];
+
+  for (const file of files) {
+    if (!/\.(md|mdx)$/i.test(file)) continue;
+    const slug = file.replace(/\.(md|mdx)$/i, '').toLowerCase();
+    const content = await readFile(join(blogDir, file), 'utf8');
+    const publishMatch = content.match(/^publishDate:\s*(\S+)/m);
+    entries.push({
+      slug,
+      lastmod: parsePublishDate(publishMatch?.[1]),
+    });
+  }
+
+  return entries;
 }
 
 /**
@@ -19,6 +47,11 @@ export async function listLocalWorkSlugs(blogDir: string): Promise<string[]> {
  * build-time sitemap. Missing credentials or a failed read must not fail the build.
  */
 export async function listSupabaseWorkSlugs(): Promise<string[]> {
+  const entries = await listSupabaseWorkSitemapEntries();
+  return entries.map((entry) => entry.slug);
+}
+
+export async function listSupabaseWorkSitemapEntries(): Promise<WorkSitemapEntry[]> {
   const url = sanitizeEnv(process.env.PUBLIC_SUPABASE_URL);
   const key = sanitizeEnv(process.env.SUPABASE_SERVICE_ROLE_KEY);
   if (!url || !key) {
@@ -30,13 +63,13 @@ export async function listSupabaseWorkSlugs(): Promise<string[]> {
     const client = createClient(url, key, {
       auth: { persistSession: false, autoRefreshToken: false },
     });
-    const slugs: string[] = [];
+    const entries: WorkSitemapEntry[] = [];
     const pageSize = 1000;
 
     for (let from = 0; from < 5000; from += pageSize) {
       const { data, error } = await client
         .from('blog_posts')
-        .select('slug')
+        .select('slug,publish_date')
         .range(from, from + pageSize - 1);
 
       if (error) {
@@ -47,17 +80,34 @@ export async function listSupabaseWorkSlugs(): Promise<string[]> {
 
       for (const row of data) {
         const slug = row && typeof row.slug === 'string' ? row.slug.trim() : '';
-        if (slug) slugs.push(slug);
+        if (!slug) continue;
+        entries.push({
+          slug,
+          lastmod: parsePublishDate(typeof row.publish_date === 'string' ? row.publish_date : undefined),
+        });
       }
       if (data.length < pageSize) break;
     }
 
-    return slugs;
+    return entries;
   } catch (error) {
     const message = error instanceof Error ? error.message : 'unknown error';
     console.warn('[sitemap] Could not read blog post slugs:', message);
     return [];
   }
+}
+
+export function mergeWorkSitemapEntries(entries: WorkSitemapEntry[]): WorkSitemapEntry[] {
+  const bySlug = new Map<string, WorkSitemapEntry>();
+  for (const entry of entries) {
+    const slug = entry.slug.trim().toLowerCase();
+    if (!slug) continue;
+    const existing = bySlug.get(slug);
+    if (!existing || entry.lastmod.getTime() > existing.lastmod.getTime()) {
+      bySlug.set(slug, { slug, lastmod: entry.lastmod });
+    }
+  }
+  return [...bySlug.values()];
 }
 
 export function workPostUrls(slugs: Iterable<string>, origin = SITE_ORIGIN): string[] {
@@ -83,4 +133,15 @@ export function workPostUrls(slugs: Iterable<string>, origin = SITE_ORIGIN): str
   }
 
   return urls;
+}
+
+export function workSitemapLastmodByUrl(entries: Iterable<WorkSitemapEntry>, origin = SITE_ORIGIN): Map<string, string> {
+  const map = new Map<string, string>();
+  for (const entry of entries) {
+    for (const href of workPostUrls([entry.slug], origin)) {
+      const iso = entry.lastmod.getTime() > 0 ? entry.lastmod.toISOString() : undefined;
+      if (iso) map.set(href, iso);
+    }
+  }
+  return map;
 }

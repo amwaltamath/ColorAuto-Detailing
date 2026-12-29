@@ -11,7 +11,9 @@ export interface BlogGalleryItem {
 export interface SupabaseBlogPost {
   slug: string;
   title: string;
+  /** Sanitized excerpt for cards; raw text is kept separately for SEO rules. */
   description: string;
+  rawDescription: string;
   publishDate: Date;
   image: string;
   imageAlt: string;
@@ -51,11 +53,13 @@ function parseGallery(value: unknown): BlogGalleryItem[] {
 }
 
 function mapRowToPost(row: any): SupabaseBlogPost {
+  const rawDescription = typeof row.description === 'string' ? row.description : '';
   return {
     slug: row.slug,
     title: row.title,
+    rawDescription,
     description: publicWorkDescription({
-      description: typeof row.description === 'string' ? row.description : '',
+      description: rawDescription,
       summary: typeof row.project_summary === 'string' ? row.project_summary : '',
       title: typeof row.title === 'string' ? row.title : '',
       location: typeof row.location === 'string' ? row.location : '',

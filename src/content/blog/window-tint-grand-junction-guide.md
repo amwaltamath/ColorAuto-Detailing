@@ -1,6 +1,6 @@
 ---
-title: "Colorado Tint Laws, XPEL Films, and Aftercare"
-description: "How Colorado's 27% VLT front-window rule works, how XPEL PRIME CS, XR, and XR Plus differ, and how long film should stay up after installation."
+title: "Colorado Window Tint Laws & XPEL Films — Grand Junction"
+description: "How Colorado's 27% VLT front-window rule works in Grand Junction, how XPEL PRIME CS, XR, and XR Plus differ, and tint aftercare on the Western Slope."
 publishDate: 2026-08-25
 image: "/images/primexr.jpg"
 imageAlt: "Professional XPEL window tint installation in Grand Junction, Colorado"
@@ -77,7 +77,7 @@ ColorAuto isn't just an auto shop — we also install architectural film for hom
 - **[Home window tint](/services/home-window-tint)** — energy savings, UV protection, privacy
 - **[Office & commercial tint](/services/office-window-tint)** — storefronts, gyms, offices
 
-See our [Risky Fitness commercial tint project](/work/2026-Risky-Fitness-Commercial-Window-Tint) for a real local example.
+See our [Risky Fitness commercial tint project](/work/2026-risky-fitness-commercial-window-tint) for a real local example.
 
 ## Ceramic vs. Carbon Tint — Which Should You Choose?
 
@@ -94,9 +94,9 @@ In Grand Junction's high-desert sun, most customers choose **PRIME XR** or **XR 
 
 Want to see real results from our shop?
 
-- [2025 Subaru Crosstrek — PRIME XR+ on every window](/work/2025-Subaru-Crosstrek-Ceramic-Tint)
-- [Risky Fitness — Commercial blackout film](/work/2026-Risky-Fitness-Commercial-Window-Tint)
-- [2025 Lincoln Aviator — Ceramic coating + Prime XR tint](/work/2025-Lincoln-Aviator-Ceramic-Tint)
+- [2025 Subaru Crosstrek — PRIME XR+ on every window](/work/2025-subaru-crosstrek-ceramic-tint)
+- [Risky Fitness — Commercial blackout film](/work/2026-risky-fitness-commercial-window-tint)
+- [2025 Lincoln Aviator — Ceramic coating + Prime XR tint](/work/2025-lincoln-aviator-ceramic-tint)
 
 Browse all projects on our [work gallery](/work?category=window-tint).
 

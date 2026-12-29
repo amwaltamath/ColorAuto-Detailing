@@ -5,6 +5,9 @@
  */
 export const SITE_ORIGIN = 'https://colorautodetailing.com';
 
+/** Stable @id for sitewide LocalBusiness / AutomotiveBusiness JSON-LD. */
+export const LOCAL_BUSINESS_ID = `${SITE_ORIGIN}/#localbusiness`;
+
 /** Towns already listed on the window tint page. Shared by LocalBusiness schema. */
 export const COLORAUTO_AREA_SERVED = [
   { '@type': 'City', name: 'Grand Junction' },

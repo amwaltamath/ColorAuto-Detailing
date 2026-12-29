@@ -1,0 +1,23 @@
+---
+import { listWorkPosts } from '../../utils/workPosts';
+
+interface Props {
+  heading?: string;
+}
+
+const { heading = 'All recent project pages' } = Astro.props;
+const posts = await listWorkPosts();
+---
+
+<nav aria-label="Recent work project pages" class="mt-12 border-t border-gray-200 pt-8">
+  <h2 class="text-lg font-bold text-gray-900 mb-4">{heading}</h2>
+  <ul class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3 text-sm">
+    {posts.map((post) => (
+      <li>
+        <a href={`/work/${post.slug}`} class="text-blue-700 hover:underline">
+          {post.title}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

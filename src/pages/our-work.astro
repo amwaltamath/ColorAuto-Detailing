@@ -1,52 +1,14 @@
 ---
 import PublicLayout from '../layouts/PublicLayout.astro';
-import { getCollection } from 'astro:content';
-import { getSupabaseBlogPosts } from '../utils/blogPosts';
-import { publicWorkDescription } from '../utils/publicExcerpt';
+import WorkProjectsSiteIndex from '../components/common/WorkProjectsSiteIndex.astro';
+import { listWorkPosts } from '../utils/workPosts';
 
 // Newest post is the featured story. The next three fill the row under it.
-const localPosts = await getCollection('blog');
-const dbPosts = await getSupabaseBlogPosts();
-
-const recentPosts = [
-  ...dbPosts.map((post) => ({
-    slug: post.slug,
-    data: {
-      title: post.title,
-      description: publicWorkDescription({
-        description: post.description,
-        summary: post.projectSummary,
-        title: post.title,
-        location: post.location,
-      }),
-      publishDate: post.publishDate,
-      image: post.image,
-      imageAlt: post.imageAlt,
-      category: post.category,
-      location: post.location,
-    },
-  })),
-  ...localPosts
-    .filter((post) => !dbPosts.some((dbPost) => dbPost.slug === post.slug))
-    .map((post) => ({
-      slug: post.slug,
-      data: {
-        title: post.data.title,
-        description: publicWorkDescription({
-          description: post.data.description,
-          title: post.data.title,
-          location: post.data.location,
-        }),
-        publishDate: post.data.publishDate,
-        image: post.data.image,
-        imageAlt: post.data.imageAlt,
-        category: post.data.category,
-        location: post.data.location,
-      },
-    })),
-]
-  .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime())
-  .slice(0, 4);
+const allPosts = await listWorkPosts();
+const recentPosts = allPosts.slice(0, 4).map((post) => ({
+  slug: post.slug,
+  data: post,
+}));
 const latestFeatured = recentPosts[0];
 const moreFeatured = recentPosts.slice(1, 4);
 ---
@@ -179,6 +141,8 @@ const moreFeatured = recentPosts.slice(1, 4);
           View All Projects
         </a>
       </div>
+
+      <WorkProjectsSiteIndex />
     </div>
   </section>
 

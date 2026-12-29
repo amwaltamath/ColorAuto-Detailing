@@ -3,6 +3,12 @@ import { mkdir, stat, writeFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import { supabaseServer } from '../../../utils/supabaseServer';
 import { blogCategoryPreset, type BlogInstallStep } from '../../../utils/blogCategoryPresets';
+import type { BlogCategory } from '../../../utils/blogPosts';
+import {
+  buildWorkHeadline,
+  buildWorkImageAlt,
+  buildWorkMetaDescription,
+} from '../../../utils/workPageSeo';
 
 const VALID_CATEGORIES = new Set([
   'detailing',
@@ -249,6 +255,31 @@ export const POST: APIRoute = async ({ request }) => {
 
     const baseSlug = sanitizeForSlug(title) || `project-${publishDate}`;
     const slug = await resolveUniqueSlug(baseSlug);
+    const seoCategory = category as BlogCategory;
+    const seoTitle = buildWorkHeadline({
+      slug,
+      title,
+      description,
+      category: seoCategory,
+      location,
+      projectSummary,
+    });
+    const seoDescription = buildWorkMetaDescription({
+      slug,
+      title,
+      description,
+      summary: projectSummary,
+      category: seoCategory,
+      location,
+      servicesPerformed: normalizeServices(servicesPerformed),
+    });
+    const coverImageAlt = buildWorkImageAlt({
+      slug,
+      title: seoTitle,
+      imageAlt: `${imageAltPrefix} 1`,
+      category: seoCategory,
+      location,
+    });
     const fileNameBase = `${year}-${slug}`;
 
     const imagePaths: string[] = [];
@@ -318,11 +349,11 @@ export const POST: APIRoute = async ({ request }) => {
     const services = normalizeServices(servicesPerformed);
 
     const markdown = buildMarkdown({
-      title,
-      description,
+      title: seoTitle,
+      description: seoDescription,
       publishDate,
       coverImage: imagePaths[0],
-      coverImageAlt: `${imageAltPrefix} 1`,
+      coverImageAlt: coverImageAlt,
       category,
       featured,
       author,
@@ -343,11 +374,11 @@ export const POST: APIRoute = async ({ request }) => {
         .from('blog_posts')
         .insert({
           slug,
-          title,
-          description,
+          title: seoTitle,
+          description: seoDescription,
           publish_date: publishDate,
           image: imagePaths[0],
-          image_alt: `${imageAltPrefix} 1`,
+          image_alt: coverImageAlt,
           category,
           featured,
           author,

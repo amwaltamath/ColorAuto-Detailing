@@ -2,6 +2,7 @@
 import PublicLayout from '../../layouts/PublicLayout.astro';
 import Breadcrumbs from '../../components/common/Breadcrumbs.astro';
 import ServicePageHero from '../../components/common/ServicePageHero.astro';
+import RecentWorkProjects from '../../components/common/RecentWorkProjects.astro';
 import '../../styles/service-page-glass.css';
 ---
 
@@ -196,6 +197,15 @@ import '../../styles/service-page-glass.css';
       </div>
     </div>
   </section>
+
+  <RecentWorkProjects
+    categories={['ceramic-coating', 'window-tint']}
+    limit={6}
+    heading="Recent Ceramic and Gloss Projects"
+    subheading="Ceramic coating and combo packages from our Grand Junction shop on the Western Slope."
+    viewAllHref="/work?category=ceramic-coating"
+    viewAllLabel="View ceramic coating projects"
+  />
 
   <!-- Related Services -->
   <section class="ca-service-page py-12">

@@ -4,7 +4,15 @@ import PublicLayout from '../../layouts/PublicLayout.astro';
 import Breadcrumbs from '../../components/common/Breadcrumbs.astro';
 import { getSupabaseBlogPostBySlug, getSupabaseBlogPosts } from '../../utils/blogPosts';
 import { publicWorkDescription } from '../../utils/publicExcerpt';
-import { SITE_ORIGIN } from '../../utils/seo';
+import { canonicalUrlForPath } from '../../utils/seo';
+import {
+  buildWorkBlogPostingSchema,
+  buildWorkDocumentTitle,
+  buildWorkHeadline,
+  buildWorkImageAlt,
+  buildWorkMetaDescription,
+  normalizeWorkSlug,
+} from '../../utils/workPageSeo';
 import { renderMarkdown } from '../../utils/renderMarkdown';
 import { blogCategoryPreset } from '../../utils/blogCategoryPresets';
 
@@ -49,7 +57,13 @@ const SERVICE_LINKS: Record<string, { href: string; name: string; linkLabel?: st
   },
 };
 
-const slug = Astro.params.slug || '';
+const requestedSlug = Astro.params.slug || '';
+const slug = normalizeWorkSlug(requestedSlug);
+
+if (requestedSlug && requestedSlug !== slug) {
+  return Astro.redirect(`/work/${slug}`, 301);
+}
+
 const dbPost = slug ? await getSupabaseBlogPostBySlug(slug) : null;
 const allDbPosts = await getSupabaseBlogPosts();
 
@@ -58,7 +72,7 @@ let Content: ((props: Record<string, any>) => any) | null = null;
 
 if (!dbPost) {
   const localPosts = await getCollection('blog');
-  localPost = localPosts.find((candidate) => candidate.slug === slug) || null;
+  localPost = localPosts.find((candidate) => normalizeWorkSlug(candidate.slug) === slug) || null;
 
   if (localPost) {
     const rendered = await localPost.render();
@@ -70,16 +84,13 @@ if (!dbPost && !localPost) {
   return Astro.redirect('/work');
 }
 
-const postData = dbPost
+const basePost = dbPost
   ? {
       slug: dbPost.slug,
       title: dbPost.title,
-      description: publicWorkDescription({
-        description: dbPost.description,
-        summary: dbPost.projectSummary,
-        title: dbPost.title,
-        location: dbPost.location,
-      }),
+      rawDescription: dbPost.rawDescription,
+      projectSummary: dbPost.projectSummary,
+      servicesPerformed: dbPost.servicesPerformed,
       publishDate: dbPost.publishDate,
       image: dbPost.image,
       imageAlt: dbPost.imageAlt,
@@ -90,11 +101,9 @@ const postData = dbPost
   : {
       slug: localPost!.slug,
       title: localPost!.data.title,
-      description: publicWorkDescription({
-        description: localPost!.data.description,
-        title: localPost!.data.title,
-        location: localPost!.data.location,
-      }),
+      rawDescription: localPost!.data.description,
+      projectSummary: '',
+      servicesPerformed: [] as string[],
       publishDate: localPost!.data.publishDate,
       image: localPost!.data.image,
       imageAlt: localPost!.data.imageAlt,
@@ -103,7 +112,42 @@ const postData = dbPost
       author: localPost!.data.author,
     };
 
-const siteUrl = SITE_ORIGIN;
+const seoInput = {
+  slug: basePost.slug,
+  title: basePost.title,
+  description: basePost.rawDescription,
+  summary: basePost.projectSummary,
+  servicesPerformed: basePost.servicesPerformed,
+  category: basePost.category,
+  location: basePost.location,
+};
+
+const postData = {
+  slug: normalizeWorkSlug(basePost.slug),
+  title: buildWorkHeadline(seoInput),
+  description: buildWorkMetaDescription(seoInput),
+  cardDescription: publicWorkDescription({
+    description: basePost.rawDescription,
+    summary: basePost.projectSummary,
+    title: basePost.title,
+    location: basePost.location,
+  }),
+  publishDate: basePost.publishDate,
+  image: basePost.image,
+  imageAlt: buildWorkImageAlt({
+    slug: basePost.slug,
+    title: basePost.title,
+    imageAlt: basePost.imageAlt,
+    category: basePost.category,
+    location: basePost.location,
+  }),
+  category: basePost.category,
+  location: basePost.location,
+  author: basePost.author,
+};
+
+const pageTitle = buildWorkDocumentTitle(postData.title);
+const canonicalPath = `/work/${postData.slug}`;
 
 // Format date
 const formattedDate = postData.publishDate.toLocaleDateString('en-US', {
@@ -158,39 +202,23 @@ const sameCategory = sortedOthers.filter((post) => post.category === postData.ca
 const relatedPosts = [...sameCategory, ...sortedOthers.filter((post) => post.category !== postData.category)].slice(0, 3);
 const relatedHeading = sameCategory.length > 0 ? `More ${categoryLabel}` : 'Latest posts';
 
-// BlogPosting schema
-const blogPostingSchema = {
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
+const blogPostingSchema = buildWorkBlogPostingSchema({
+  slug: postData.slug,
   headline: postData.title,
   description: postData.description,
-  image: postData.image.startsWith('http') ? postData.image : new URL(postData.image, siteUrl).href,
+  image: postData.image,
   datePublished: isoDate,
   dateModified: isoDate,
-  author: {
-    "@type": "Organization",
-    name: postData.author,
-    url: siteUrl,
-  },
-  publisher: {
-    "@type": "Organization",
-    name: "ColorAuto Detailing",
-    logo: {
-      "@type": "ImageObject",
-      url: `${siteUrl}/images/ColorAuto.png`,
-    },
-  },
-  mainEntityOfPage: {
-    "@type": "WebPage",
-    "@id": new URL(`/work/${postData.slug}`, siteUrl).href,
-  },
-  keywords: [postData.category, "Grand Junction", "ColorAuto", postData.location],
-};
+  author: postData.author,
+  category: postData.category,
+  location: postData.location,
+});
 ---
 
 <PublicLayout
-  title={`${postData.title} | ColorAuto`}
+  title={pageTitle}
   description={postData.description}
+  canonical={canonicalUrlForPath(canonicalPath)}
   keywords={[
     postData.category,
     'Grand Junction',
