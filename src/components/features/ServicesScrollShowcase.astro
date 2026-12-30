@@ -1,0 +1,161 @@
+---
+import '../../styles/services-scroll-showcase.css';
+
+type ServiceBlock = {
+  id: string;
+  headline: string;
+  highlight: string;
+  pitch: string;
+  image: string;
+  width: number;
+  height: number;
+  alt: string;
+  serviceHref: string;
+  serviceLabel: string;
+  workHref: string;
+  workLabel: string;
+};
+
+const services: ServiceBlock[] = [
+  {
+    id: 'ppf',
+    headline: 'Stop rock chips with',
+    highlight: 'Paint Protection Film',
+    pitch:
+      'Clear XPEL film shields your paint from road debris, bug acids, and UV — self-healing protection that stays invisible on Western Slope highways.',
+    image: '/images/Tacoma TRD PRO  PPF.jpg',
+    width: 1440,
+    height: 1920,
+    alt: '2025 Toyota Tacoma TRD PRO with full-front XPEL paint protection film at ColorAuto in Grand Junction, CO',
+    serviceHref: '/services/paint-protection-film',
+    serviceLabel: 'PPF services',
+    workHref: '/work/2025-tacoma-trd-pro-ppf',
+    workLabel: 'Tacoma TRD PRO project',
+  },
+  {
+    id: 'ceramic',
+    headline: 'Lock in gloss with',
+    highlight: 'Ceramic Coating',
+    pitch:
+      'Hydrophobic ceramic layers bond to your paint for up to four years of deep gloss, easier washes, and defense against Colorado sun and road grime.',
+    image: '/images/2025 Mercedes AMG.jpg',
+    width: 1440,
+    height: 1920,
+    alt: '2025 Mercedes-AMG G63 after ceramic coating and paint protection at ColorAuto Grand Junction',
+    serviceHref: '/services/ceramic-coating',
+    serviceLabel: 'Ceramic coating',
+    workHref: '/work/2025-mercedes-amg-g63-ppf-ceramic',
+    workLabel: 'Mercedes-AMG G63 project',
+  },
+  {
+    id: 'tint',
+    headline: 'Cooler cabin with',
+    highlight: 'XPEL Window Tint',
+    pitch:
+      'XPEL PRIME ceramic and carbon films from $280 — heat rejection, UV block, and lifetime warranty options on automotive tint at 562 S Westgate Dr.',
+    image: '/images/Colorauto window tint.jpg',
+    width: 1440,
+    height: 1920,
+    alt: 'XPEL automotive window tint installation on a vehicle at ColorAuto in Grand Junction, Colorado',
+    serviceHref: '/services/window-tinting',
+    serviceLabel: 'Window tinting',
+    workHref: '/work/toyota-xpel-window-tint',
+    workLabel: 'Toyota tint install',
+  },
+  {
+    id: 'detailing',
+    headline: 'Showroom shine from',
+    highlight: 'Pro Detailing',
+    pitch:
+      'Hand wash, clay bar, interior deep clean, and wheel care — we restore and protect every surface for a finish you can see in Grand Junction sun.',
+    image: '/images/professional auto detailing.jpg',
+    width: 1440,
+    height: 1920,
+    alt: 'Professional auto detailing and interior cleaning completed at ColorAuto in Grand Junction, CO',
+    serviceHref: '/services/auto-detailing',
+    serviceLabel: 'Auto detailing',
+    workHref: '/work/2025-lincoln-aviator-ceramic-tint',
+    workLabel: 'Lincoln Aviator finish',
+  },
+];
+---
+
+<section class="ca-services-lockup" aria-labelledby="ca-services-lockup-heading">
+  <div class="ca-services-lockup__backdrop" aria-hidden="true"></div>
+
+  <div class="ca-services-lockup__shell">
+    <header class="ca-services-lockup__intro">
+      <span class="ca-services-lockup__eyebrow">What we do best</span>
+      <h2 id="ca-services-lockup-heading" class="ca-services-lockup__title">
+        Protection &amp; detailing built for Grand Junction roads
+      </h2>
+      <p class="ca-services-lockup__lede">
+        Scroll through our core services — each install is documented with real photos from our shop on the Western Slope.
+      </p>
+    </header>
+
+    <div class="ca-services-lockup__grid">
+      <div class="ca-services-lockup__copy-col">
+        {services.map((service, index) => (
+          <article
+            class={`ca-services-lockup__block ca-services-lockup__block--${index + 1}`}
+            id={`ca-service-${service.id}`}
+            style={`--ca-lockup-stack-index: ${index}; --ca-lockup-stack-z: ${index + 1};`}
+          >
+            <div class="ca-services-lockup__block-rail">
+              <div class="ca-services-lockup__mobile-stack-card">
+                <div class="ca-services-lockup__mobile-stack-surface">
+              <div class="ca-services-lockup__mobile-photo">
+                <img
+                  src={service.image}
+                  alt={service.alt}
+                  width={service.width}
+                  height={service.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="ca-services-lockup__meta">
+                <h3 class="ca-services-lockup__headline">
+                  {service.headline}{' '}
+                  <span class="ca-services-lockup__highlight">{service.highlight}</span>
+                </h3>
+                <p class="ca-services-lockup__pitch">{service.pitch}</p>
+                <div class="ca-services-lockup__actions">
+                  <button type="button" class="ca-services-lockup__cta" data-quote-popup>
+                    Get a Quote
+                  </button>
+                  <a class="ca-services-lockup__link" href={service.serviceHref}>
+                    {service.serviceLabel} →
+                  </a>
+                  <a class="ca-services-lockup__link" href={service.workHref}>
+                    {service.workLabel} →
+                  </a>
+                </div>
+                </div>
+              </div>
+            </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="ca-services-lockup__visual" aria-hidden="true">
+        <div class="ca-services-lockup__cards">
+          {services.map((service, index) => (
+            <div class={`ca-services-lockup__card ca-services-lockup__card--${index + 1}`}>
+              <img
+                src={service.image}
+                alt=""
+                width={service.width}
+                height={service.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

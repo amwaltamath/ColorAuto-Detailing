@@ -7,6 +7,7 @@ import HeroDetailingVisual from '../components/features/HeroDetailingVisual.astr
 import ServiceGlassCard from '../components/common/ServiceGlassCard.astro';
 import GlassLocationBar from '../components/common/GlassLocationBar.astro';
 import GlassHighlightsBar from '../components/common/GlassHighlightsBar.astro';
+import ServicesScrollShowcase from '../components/features/ServicesScrollShowcase.astro';
 import '../styles/hero-split.css';
 import '../styles/glass-services.css';
 import '../styles/service-page-glass.css';
@@ -66,27 +67,19 @@ const reviewCountLabel = formatGoogleReviewCount(placeReviews.reviewCount);
   <GlassLocationBar />
   <GlassHighlightsBar />
 
-  <!-- Services -->
-  <section class="ca-glass-section">
+  <ServicesScrollShowcase />
+
+  <!-- More services (core automotive lineup is in ServicesScrollShowcase above) -->
+  <section class="ca-glass-section ca-glass-section--alt">
     <div class="ca-glass-section__inner">
       <div class="ca-glass-section__header">
-        <span class="ca-glass-section__eyebrow">Our Services</span>
-        <h2 class="ca-glass-section__title">Detailing, Protection &amp; Tint</h2>
+        <span class="ca-glass-section__eyebrow">More Services</span>
+        <h2 class="ca-glass-section__title">Paint correction, color PPF &amp; property tint</h2>
         <p class="ca-glass-section__subtitle">
-          Everything we do most for Grand Junction customers and property owners — one team, expert installs, and free quotes.
+          Specialty work for homes, offices, and finishes that pair with the protection services above — same Grand Junction shop and free quotes.
         </p>
       </div>
-      <div class="ca-glass-grid ca-glass-grid--specialty">
-        <ServiceGlassCard
-          href="/services/auto-detailing"
-          image="/images/professional auto detailing.jpg"
-          alt="Professional auto detailing and interior cleaning in Grand Junction"
-          title="Auto Detailing"
-          description="Hand wash, interior deep clean, and full exterior finish for a showroom look."
-          badge="Most booked"
-          tags={['Interior + Exterior']}
-          compact={true}
-        />
+      <div class="ca-glass-grid ca-glass-grid--quad">
         <ServiceGlassCard
           href="/services/auto-paint-correction"
           image="/images/paint correction.jpg"
@@ -97,34 +90,12 @@ const reviewCountLabel = formatGoogleReviewCount(placeReviews.reviewCount);
           compact={true}
         />
         <ServiceGlassCard
-          href="/services/ceramic-coating"
-          image="/images/ceramic coating.jpg"
-          alt="Ceramic coating application for long-lasting vehicle protection"
-          title="Ceramic Coating"
-          description="Hydrophobic ceramic layers that repel dirt, UV, and Colorado road grime."
-          badge="Long-lasting"
-          tags={['4-year gloss']}
-          compact={true}
-        />
-        <ServiceGlassCard
-          href="/services/paint-protection-film"
-          image="/images/Paint Protection Film.jpg"
-          alt="XPEL paint protection film installation on vehicle hood"
-          title="Paint Protection Film"
-          description="Clear XPEL film that stops rock chips, scratches, and road debris."
-          badge="XPEL"
-          tags={['Self-healing']}
-          compact={true}
-        />
-        <ServiceGlassCard
-          href="/services/window-tinting"
-          image="/images/window tint.jpg"
-          alt="Automotive window tinting in Grand Junction, Colorado"
-          title="Window Tinting in Grand Junction"
-          ariaLabel="Window tinting in Grand Junction"
-          description="Window tinting in Grand Junction for cars, homes, and offices. XPEL film from $280, heat rejection, UV block, and lifetime warranty options at 562 S Westgate Dr."
-          badge="Prime XR"
-          tags={['Lifetime warranty']}
+          href="/services/color-ppf"
+          image="/images/colorppf.jpg"
+          alt="Color paint protection film wrap by ColorAuto"
+          title="Color PPF"
+          description="Custom color-change PPF when you want a new look plus chip protection — ask about availability."
+          tags={['Custom color']}
           compact={true}
         />
         <ServiceGlassCard
@@ -143,15 +114,6 @@ const reviewCountLabel = formatGoogleReviewCount(placeReviews.reviewCount);
           title="Office / Commercial Tint"
           description="Privacy, comfort, and energy savings for offices and storefronts."
           tags={['Commercial']}
-          compact={true}
-        />
-        <ServiceGlassCard
-          href="/services/color-ppf"
-          image="/images/colorppf.jpg"
-          alt="Color paint protection film wrap by ColorAuto"
-          title="Color PPF"
-          description="Custom color-change PPF when you want a new look plus chip protection — ask about availability."
-          tags={['Custom color']}
           compact={true}
         />
       </div>

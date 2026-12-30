@@ -98,6 +98,28 @@
   }
 }
 
+/* Homepage “More Services” — four cards after scroll showcase */
+.ca-glass-grid--quad {
+  grid-template-columns: 1fr;
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 640px) {
+  .ca-glass-grid--quad {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.35rem;
+    max-width: 52rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ca-glass-grid--quad {
+    max-width: 56rem;
+    gap: 1.5rem;
+  }
+}
+
 .ca-glass-card {
   position: relative;
   display: flex;
